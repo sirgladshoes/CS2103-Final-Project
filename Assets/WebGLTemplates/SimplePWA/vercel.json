@@ -1,0 +1,64 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/:name*.wasm",
+      "has": [
+        {
+          "type": "header",
+          "key": "Accept-Encoding",
+          "value": "br"
+        }
+      ],
+      "destination": "/:name.wasm.br"
+    },
+    {
+      "source": "/:name*.framework.js",
+      "has": [
+        {
+          "type": "header",
+          "key": "Accept-Encoding",
+          "value": "br"
+        }
+      ],
+      "destination": "/:name.framework.js.br"
+    },
+    {
+      "source": "/:name*.data",
+      "has": [
+        {
+          "type": "header",
+          "key": "Accept-Encoding",
+          "value": "br"
+        }
+      ],
+      "destination": "/:name.data.br"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)\\.br",
+      "headers": [
+        { "key": "Content-Type", "value": "application/octet-stream" },
+        { "key": "Content-Encoding", "value": "br" },
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    },
+    {
+      "source": "/(.*)\\.wasm\\.br",
+      "headers": [
+        { "key": "Content-Type", "value": "application/wasm" },
+        { "key": "Content-Encoding", "value": "br" },
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    },
+    {
+      "source": "/(.*)\\.framework\\.js\\.br",
+      "headers": [
+        { "key": "Content-Type", "value": "application/javascript; charset=utf-8" },
+        { "key": "Content-Encoding", "value": "br" },
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    }
+  ]
+}
