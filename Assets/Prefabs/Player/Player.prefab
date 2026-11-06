@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7875253067391178062}
   - component: {fileID: 7655240170844542382}
-  - component: {fileID: 8406309506567752779}
+  - component: {fileID: 2232382686358339670}
   - component: {fileID: 2830255720034793462}
   - component: {fileID: 4434757659133507830}
   m_Layer: 0
@@ -95,8 +95,8 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
---- !u!58 &8406309506567752779
-CircleCollider2D:
+--- !u!61 &2232382686358339670
+BoxCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -129,8 +129,18 @@ CircleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_Radius: 0.5
+  m_Offset: {x: 0.005208333, y: -0.01041667}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 0.33333334, y: 0.16666667}
+    newSize: {x: 0.2, y: 0.15}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 0.1770833, y: 0.125}
+  m_EdgeRadius: 0
 --- !u!50 &2830255720034793462
 Rigidbody2D:
   serializedVersion: 5
@@ -154,7 +164,7 @@ Rigidbody2D:
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 0
-  m_Interpolate: 2
+  m_Interpolate: 1
   m_SleepingMode: 1
   m_CollisionDetection: 1
   m_Constraints: 4
