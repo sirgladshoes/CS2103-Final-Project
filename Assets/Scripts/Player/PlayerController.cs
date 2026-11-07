@@ -130,6 +130,13 @@ public class PlayerController : MonoBehaviour
         {
             externalVelocity.y = Mathf.Min(externalVelocity.y, 0.0f);
         }
+
+        // Prevent player from falling out of bounds
+        if(rbody.position.y < -0.73f)
+        {
+            rbody.position = new Vector2(rbody.position.x, -0.7f);
+            externalVelocity.y = Mathf.Max(externalVelocity.y, 0.0f);
+        }
     }
 
     public void ApplyImpulse(Vector2 force)
