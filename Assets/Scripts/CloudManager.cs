@@ -99,12 +99,21 @@ public class CloudManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        if (camera.Value == null)
+            return;
+
         initializeRandomClouds();
     }
 
     // Update is called once per frame
     void Update()
     {
+        if(camera.Value == null)
+            return;
+
+        if(clouds == null)
+            initializeRandomClouds();
+
         Vector2 cameraSize = calculateCameraSize();
 
         CinemachineCamera cam = camera.Value;

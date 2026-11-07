@@ -371,9 +371,9 @@ Camera:
   m_NormalizedViewPortRect:
     serializedVersion: 2
     x: 0.06947163
-    y: 0.16360857
+    y: 0.16296864
     width: 0.86105675
-    height: 0.6727829
+    height: 0.67329764
   near clip plane: 0.3
   far clip plane: 1000
   field of view: 34
