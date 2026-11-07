@@ -22,12 +22,39 @@ MonoBehaviour:
       m_SubObjectGUID: 
       m_EditorAssetChanged: 0
     sceneAsset: {fileID: 102900000, guid: 469a6b68d6cb09745894bc41c6187fd5, type: 3}
-  - sceneGuid: 8c9cfa26abfee488c85f1582747f6a02
-    scenePath: Assets/Scenes/Game.unity
+  - sceneGuid: ad0bdcd38aa4a98499fa55c1b31260ef
+    scenePath: Assets/Scenes/Background.unity
     sceneReference:
-      m_AssetGUID: 8c9cfa26abfee488c85f1582747f6a02
+      m_AssetGUID: ad0bdcd38aa4a98499fa55c1b31260ef
       m_SubObjectName: 
       m_SubObjectType: 
       m_SubObjectGUID: 
       m_EditorAssetChanged: 0
-    sceneAsset: {fileID: 102900000, guid: 8c9cfa26abfee488c85f1582747f6a02, type: 3}
+    sceneAsset: {fileID: 102900000, guid: ad0bdcd38aa4a98499fa55c1b31260ef, type: 3}
+  - sceneGuid: 77a8081d52fdd3c4b9abaaa3ce42ae8d
+    scenePath: Assets/Scenes/Level.unity
+    sceneReference:
+      m_AssetGUID: 77a8081d52fdd3c4b9abaaa3ce42ae8d
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0
+    sceneAsset: {fileID: 102900000, guid: 77a8081d52fdd3c4b9abaaa3ce42ae8d, type: 3}
+  - sceneGuid: 1370bd03d7ed0d644ae57ffe3e9b62cd
+    scenePath: Assets/Scenes/Player.unity
+    sceneReference:
+      m_AssetGUID: 1370bd03d7ed0d644ae57ffe3e9b62cd
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0
+    sceneAsset: {fileID: 102900000, guid: 1370bd03d7ed0d644ae57ffe3e9b62cd, type: 3}
+  - sceneGuid: fe95e8a1429c9cc44a9f763c1fc24a22
+    scenePath: Assets/Scenes/Camera.unity
+    sceneReference:
+      m_AssetGUID: fe95e8a1429c9cc44a9f763c1fc24a22
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0
+    sceneAsset: {fileID: 102900000, guid: fe95e8a1429c9cc44a9f763c1fc24a22, type: 3}

@@ -15,13 +15,28 @@ MonoBehaviour:
   m_GroupName: Default Local Group
   m_GUID: 469399e0816e837499f6d0a202376025
   m_SerializeEntries:
+  - m_GUID: 1370bd03d7ed0d644ae57ffe3e9b62cd
+    m_Address: Assets/Scenes/Player.unity
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 469a6b68d6cb09745894bc41c6187fd5
     m_Address: Assets/Scenes/UI.unity
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 8c9cfa26abfee488c85f1582747f6a02
-    m_Address: Assets/Scenes/Game.unity
+  - m_GUID: 77a8081d52fdd3c4b9abaaa3ce42ae8d
+    m_Address: Assets/Scenes/Level.unity
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ad0bdcd38aa4a98499fa55c1b31260ef
+    m_Address: Assets/Scenes/Background.unity
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: fe95e8a1429c9cc44a9f763c1fc24a22
+    m_Address: Assets/Scenes/Camera.unity
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0

@@ -49,7 +49,7 @@ public class CloudManager : MonoBehaviour
     [SerializeField] 
     private List<Sprite> cloudSprites; 
     [SerializeField] 
-    private CinemachineCamera camera; 
+    private CrossSceneReference<CinemachineCamera> camera; 
     [SerializeField] 
     private float cloudDriftSpeed = 2f; 
 
@@ -60,7 +60,7 @@ public class CloudManager : MonoBehaviour
     {
         float aspectRatio = (float) Screen.height/Screen.width;
         //aspectRatio = 1.0f;
-        float cameraWidth = camera.Lens.OrthographicSize * 2f;
+        float cameraWidth = camera.Value.Lens.OrthographicSize * 2f;
         float cameraHeight = cameraWidth/aspectRatio;
         return new Vector2(cameraWidth, cameraHeight);
     }
@@ -87,10 +87,12 @@ public class CloudManager : MonoBehaviour
     {
         Vector2 cameraSize = calculateCameraSize();
 
-        float leftBound = camera.transform.position.x - cameraSize.x/2;
-        float rightBound = camera.transform.position.x + cameraSize.x/2;
-        float lowerBound = camera.transform.position.y - cameraSize.y/2;
-        float upperBound = camera.transform.position.y + cameraSize.y/2;
+        CinemachineCamera cam = camera.Value;
+
+        float leftBound = cam.transform.position.x - cameraSize.x/2;
+        float rightBound = cam.transform.position.x + cameraSize.x/2;
+        float lowerBound = cam.transform.position.y - cameraSize.y/2;
+        float upperBound = cam.transform.position.y + cameraSize.y/2;
         cloud.spawnRandom(leftBound, rightBound, lowerBound, upperBound, cloudDriftSpeed);
     }
 
@@ -105,8 +107,10 @@ public class CloudManager : MonoBehaviour
     {
         Vector2 cameraSize = calculateCameraSize();
 
-        float leftBound = camera.transform.position.x - cameraSize.x/2;
-        float rightBound = camera.transform.position.x + cameraSize.x/2;
+        CinemachineCamera cam = camera.Value;
+
+        float leftBound = cam.transform.position.x - cameraSize.x/2;
+        float rightBound = cam.transform.position.x + cameraSize.x/2;
 
         foreach(Cloud cloud in clouds)
         {

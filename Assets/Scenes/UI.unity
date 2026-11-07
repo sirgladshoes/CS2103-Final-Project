@@ -278,7 +278,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TransformFollower
   target:
     key: 7b87347c431a480bba7eed5f3267ba12
-    globalObjectId: GlobalObjectId_V1-2-8c9cfa26abfee488c85f1582747f6a02-151915843-0
+    globalObjectId: GlobalObjectId_V1-2-fe95e8a1429c9cc44a9f763c1fc24a22-151915843-0
   followFlags: -1
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
