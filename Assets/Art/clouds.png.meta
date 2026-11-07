@@ -152,8 +152,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 65e10e6d0c21c3d45a32b67bdc2b3455
-      internalID: 343733002
+      spriteID: 1228600a41f63ce4c93bab1975d4fba2
+      internalID: 1229644402
       vertices: []
       indices: 
       edges: []
@@ -174,8 +174,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8ac731d6e24f1304e895afbeaae006af
-      internalID: 900331978
+      spriteID: 2b069e3b790d34a4fbf1d09233067384
+      internalID: 430394173
       vertices: []
       indices: 
       edges: []
@@ -199,8 +199,8 @@ TextureImporter:
         value: True
     nameFileIdTable:
       clouds_0: 8287873616420496286
-      clouds_1: 343733002
-      clouds_2: 900331978
+      clouds_1: 1229644402
+      clouds_2: 430394173
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
