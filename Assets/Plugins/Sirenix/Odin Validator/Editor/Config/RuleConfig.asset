@@ -12,4 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 1434321088, guid: afbf832bc46149f5a291e87cab63e46d, type: 3}
   m_Name: RuleConfig
   m_EditorClassIdentifier: Sirenix.OdinValidator.Editor.dll::Sirenix.OdinValidator.Editor.RuleConfig
-  projectRules: []
+  projectRules:
+  - Enabled: 1
+    EnabledOverridden: 1
+    Type: Sirenix.OdinValidator.Editor.Validators.UICanvasChildElementValidator, Sirenix.OdinValidator.Editor
+    Override: "{\r\n    \"$id\": 0,\r\n    \"$type\": \"0|Sirenix.OdinValidator.Editor.Validators.UICanvasChildElementValidator, Sirenix.OdinValidator.Editor\",\r\n    \"ValidatorSeverity\": 2,\r\n    \"UILayers\": {\r\n        \"$id\": 1,\r\n        \"$type\": \"1|System.Collections.Generic.List`1[[System.String, mscorlib]], mscorlib\",\r\n        \"$rlength\": 1,\r\n        \"$rcontent\": [\r\n            \"UI\"\r\n        ]\r\n    }\r\n}"

@@ -914,10 +914,10 @@ Camera:
   m_LensShift: {x: 0, y: 0}
   m_NormalizedViewPortRect:
     serializedVersion: 2
-    x: 0.042424243
-    y: 0.09633028
-    width: 0.9142857
-    height: 0.8073395
+    x: 0.05555556
+    y: 0.16360857
+    width: 0.88888896
+    height: 0.6727829
   near clip plane: 0.3
   far clip plane: 1000
   field of view: 34
@@ -994,7 +994,7 @@ MonoBehaviour:
   IgnoreTimeScale: 0
   WorldUpOverride: {fileID: 0}
   ChannelMask: -1
-  UpdateMethod: 2
+  UpdateMethod: 1
   BlendUpdateMethod: 1
   LensModeOverride:
     Enabled: 0
