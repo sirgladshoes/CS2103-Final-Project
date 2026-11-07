@@ -54,7 +54,9 @@
         "ProjectSettings/": true,
         "UserSettings/": true,
         "temp/": true,
-        "Temp/": true
+        "Temp/": true,
+        "Data/": true,
+        "data/": true,
     },
     "files.associations": {
         "*.asset": "yaml",

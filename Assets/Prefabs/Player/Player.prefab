@@ -156,7 +156,7 @@ Rigidbody2D:
   m_Mass: 1
   m_LinearDamping: 0
   m_AngularDamping: 0.05
-  m_GravityScale: 1
+  m_GravityScale: 0
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -180,3 +180,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e2abb2d19cd9e504eb62c0537288eb1f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
+  moveSpeed: 150
+  linearDampingInAir: 3
+  linearDampingOnGround: 5
+  minDampingVelocity: 5

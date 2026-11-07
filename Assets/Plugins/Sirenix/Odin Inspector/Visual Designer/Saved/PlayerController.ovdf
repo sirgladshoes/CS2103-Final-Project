@@ -1,0 +1,55 @@
+OVDF v1.1
+PlayerController, Assembly-CSharp
+MetaGuid:e2abb2d19cd9e504eb62c0537288eb1f
+
+# $PuBbPz5QvJDtwbgARJ2ssr
+Position: $root:11
++ [Sirenix.OdinInspector.FoldoutGroupAttribute]
+	expanded = True
+	HasDefinedExpanded = True
+	GroupName = "Debug Info"
+
+# $Y7vpBoEK4jKF5zPQgp63KP
+Position: $root:3
++ [Sirenix.OdinInspector.BoxGroupAttribute]
+	LabelText = "Physics Behavior"
+	ShowLabel = True
+	CenterLabel = False
+
+# moveSpeed
+Position: $root:2
+* [Sirenix.OdinInspector.InfoBoxAttribute]
+	IconColor = "RGBA(0.223, 0.830, 0.223, 1.000)"
+	InfoMessageType = None
+	icon = Speedometer2
+	HasDefinedIcon = True
+
+# ApplyImpulse(Vector2)
++ [Sirenix.OdinInspector.ButtonAttribute]
++ [Sirenix.OdinInspector.HideInEditorModeAttribute]
++ [UnityEngine.SpaceAttribute]
+	height = 16
+
+# isGrounded
+Position: $PuBbPz5QvJDtwbgARJ2ssr:0
+Visibility: Shown
++ [Sirenix.OdinInspector.DisplayAsStringAttribute]
+
+# externalVelocity
+Position: $PuBbPz5QvJDtwbgARJ2ssr:2
+Visibility: Shown
++ [Sirenix.OdinInspector.DisplayAsStringAttribute]
+
+# isHittingCeiling
+Position: $PuBbPz5QvJDtwbgARJ2ssr:1
+Visibility: Shown
++ [Sirenix.OdinInspector.DisplayAsStringAttribute]
+
+# linearDampingInAir
+Position: $Y7vpBoEK4jKF5zPQgp63KP:0
+
+# linearDampingOnGround
+Position: $Y7vpBoEK4jKF5zPQgp63KP:1
+
+# minDampingVelocity
+Position: $Y7vpBoEK4jKF5zPQgp63KP:2

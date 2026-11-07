@@ -1,0 +1,6 @@
+using UnityEngine;
+
+public static class PixelSizeUtils
+{
+    public static readonly float PixelSize = 1f / 96f; // 96 pixels per unit
+}

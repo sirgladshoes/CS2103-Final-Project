@@ -1,0 +1,11 @@
+OVDF v1.1
+TransformFollower, Assembly-CSharp
+MetaGuid:f22d498ac4fb1914097c98c4db9d6275
+
+# followFlags
++ [Sirenix.OdinInspector.EnumToggleButtonsAttribute]
++ [Sirenix.OdinInspector.LabelTextAttribute]
+	Text = "Follow Axis"
+
+# target
++ [Sirenix.OdinInspector.SceneObjectsOnlyAttribute]
