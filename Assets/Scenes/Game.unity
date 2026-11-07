@@ -299,6 +299,7 @@ GameObject:
   - component: {fileID: 151915841}
   - component: {fileID: 151915844}
   - component: {fileID: 151915845}
+  - component: {fileID: 151915846}
   m_Layer: 0
   m_Name: CinemachineCamera
   m_TagString: Untagged
@@ -420,6 +421,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraController
   minHeightPixels: 0
+--- !u!114 &151915846
+MonoBehaviour:
+  m_ObjectHideFlags: 2
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 151915840}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d2223b048e22a5249a6bf5b73817f85b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CrossSceneIdentity
+  key: 7b87347c431a480bba7eed5f3267ba12
 --- !u!1 &205682817
 GameObject:
   m_ObjectHideFlags: 0
@@ -705,7 +719,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f22d498ac4fb1914097c98c4db9d6275, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TransformFollower
-  target: {fileID: 1446984534}
+  target:
+    key: d8cf1c34a6ff4cf1b3978f376ffa2374
+    globalObjectId: GlobalObjectId_V1-2-8c9cfa26abfee488c85f1582747f6a02-7875253067391178062-4565178500280864138
   followFlags: 2
 --- !u!1 &519420028
 GameObject:
@@ -807,14 +823,10 @@ Camera:
   m_LensShift: {x: 0, y: 0}
   m_NormalizedViewPortRect:
     serializedVersion: 2
-    x: 0.05555556
+    x: 0.06947163
     y: 0.16360857
-    width: 0.88888896
+    width: 0.86105675
     height: 0.6727829
-    x: 0.26043558
-    y: 0.068627454
-    width: 0.47912887
-    height: 0.8627451
   near clip plane: 0.3
   far clip plane: 1000
   field of view: 34
@@ -1119,8 +1131,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f22d498ac4fb1914097c98c4db9d6275, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TransformFollower
-  target: {fileID: 151915843}
+  target:
+    key: 7b87347c431a480bba7eed5f3267ba12
+    globalObjectId: GlobalObjectId_V1-2-8c9cfa26abfee488c85f1582747f6a02-151915843-0
   followFlags: 3
+--- !u!1 &882725462 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5735174616886044247, guid: 5b56e2a7da60c6d4db63f40db7b8bf2d, type: 3}
+  m_PrefabInstance: {fileID: 4565178500280864138}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1061014142
 GameObject:
   m_ObjectHideFlags: 0
@@ -1794,6 +1813,19 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7875253067391178062, guid: 5b56e2a7da60c6d4db63f40db7b8bf2d, type: 3}
   m_PrefabInstance: {fileID: 4565178500280864138}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1446984539
+MonoBehaviour:
+  m_ObjectHideFlags: 2
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 882725462}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d2223b048e22a5249a6bf5b73817f85b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CrossSceneIdentity
+  key: d8cf1c34a6ff4cf1b3978f376ffa2374
 --- !u!1 &1931961583
 GameObject:
   m_ObjectHideFlags: 0
@@ -2402,7 +2434,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5735174616886044247, guid: 5b56e2a7da60c6d4db63f40db7b8bf2d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1446984539}
   m_SourcePrefab: {fileID: 100100000, guid: 5b56e2a7da60c6d4db63f40db7b8bf2d, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
@@ -2422,4 +2457,5 @@ SceneRoots:
   - {fileID: 1989677683}
   - {fileID: 1327492540}
   - {fileID: 4565178500280864138}
-  - {fileID: 2813479}
+  - {fileID: 680932901}
+  - {fileID: 2108049735}

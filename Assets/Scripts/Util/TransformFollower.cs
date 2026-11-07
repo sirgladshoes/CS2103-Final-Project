@@ -13,21 +13,23 @@ public class TransformFollower : MonoBehaviour
 
 
     [Required]
-    [SerializeField] private Transform target;
+    [SerializeField] private CrossSceneReference<Transform> target;
 
     [SerializeField] private FollowFlags followFlags = FollowFlags.X | FollowFlags.Y;
 
     private void LateUpdate()
     {
-        if(target == null)
+        Transform targetTransform = target.Value;
+
+        if (targetTransform == null)
             return;
 
         Vector3 position = transform.position;
-
-        if(followFlags.HasFlag(FollowFlags.X))
-            position.x = PixelSizeUtils.RoundToPixelSize(target.position.x);
+        
+        if (followFlags.HasFlag(FollowFlags.X))
+            position.x = PixelSizeUtils.RoundToPixelSize(targetTransform.position.x);
         if(followFlags.HasFlag(FollowFlags.Y))
-            position.y = PixelSizeUtils.RoundToPixelSize(target.position.y);
+            position.y = PixelSizeUtils.RoundToPixelSize(targetTransform.position.y);
 
         transform.position = position;
     }

@@ -276,8 +276,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f22d498ac4fb1914097c98c4db9d6275, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TransformFollower
-  target: {fileID: 0}
-  followFlags: 3
+  target:
+    key: 7b87347c431a480bba7eed5f3267ba12
+    globalObjectId: GlobalObjectId_V1-2-8c9cfa26abfee488c85f1582747f6a02-151915843-0
+  followFlags: -1
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
