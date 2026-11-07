@@ -1,5 +1,5 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
     <ui:VisualElement style="flex-grow: 1; position: relative; top: 0;">
-        <ui:Image source="project://database/Assets/UI/Images/banner.png?fileID=2800000&amp;guid=0c93d7e406c86cd4580cc41c5c2502ff&amp;type=3#banner"/>
+        <ui:Image source="project://database/Assets/UI/Images/banner.png?fileID=2800000&amp;guid=0c93d7e406c86cd4580cc41c5c2502ff&amp;type=3#banner" style="backdrop-filter: blur(6.29);"/>
     </ui:VisualElement>
 </ui:UXML>

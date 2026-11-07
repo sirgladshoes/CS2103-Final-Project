@@ -183,14 +183,13 @@ GameObject:
   m_Component:
   - component: {fileID: 1463944803}
   - component: {fileID: 1463944802}
-  - component: {fileID: 1463944804}
   m_Layer: 5
   m_Name: Main Menu
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!1931382934 &1463944802
 PanelRenderer:
   m_ObjectHideFlags: 0
@@ -264,22 +263,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1463944804
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1463944801}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f22d498ac4fb1914097c98c4db9d6275, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TransformFollower
-  target:
-    key: 7b87347c431a480bba7eed5f3267ba12
-    globalObjectId: GlobalObjectId_V1-2-fe95e8a1429c9cc44a9f763c1fc24a22-151915843-0
-  followFlags: -1
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

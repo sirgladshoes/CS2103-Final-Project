@@ -15,10 +15,10 @@ MonoBehaviour:
   themeUss: {fileID: -4733365628477956816, guid: 5b41979d4b0baeb48a2fb51ba2fd6215, type: 3}
   m_DisableNoThemeWarning: 0
   m_TargetTexture: {fileID: 0}
-  m_RenderMode: 1
+  m_RenderMode: 0
   m_ColliderUpdateMode: 1
   m_ColliderIsTrigger: 1
-  m_ScaleMode: 0
+  m_ScaleMode: 2
   m_ReferenceSpritePixelsPerUnit: 96
   m_PixelsPerUnit: 96
   m_Scale: 1
