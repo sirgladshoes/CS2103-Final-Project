@@ -370,10 +370,10 @@ Camera:
   m_LensShift: {x: 0, y: 0}
   m_NormalizedViewPortRect:
     serializedVersion: 2
-    x: 0.06947163
-    y: 0.16296864
-    width: 0.86105675
-    height: 0.67329764
+    x: 0.25989085
+    y: 0.06642066
+    width: 0.4802183
+    height: 0.86592865
   near clip plane: 0.3
   far clip plane: 1000
   field of view: 34
