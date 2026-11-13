@@ -16,10 +16,15 @@ public class WeaponController : MonoBehaviour
     [SerializeField] private Transform playerTransform;
 
     private InputAction fireAction;
+    private InputAction aimAbsoluteAction;
+    private InputAction aimRelativeAction;
+    private Vector2 lastAbsolutePosition;
 
     private void Awake()
     {
         fireAction = InputSystem.actions.FindAction("Attack");
+        aimAbsoluteAction = InputSystem.actions.FindAction("Aim Absolute");
+        aimRelativeAction = InputSystem.actions.FindAction("Aim Relative");
     }
 
     private void OnEnable()
@@ -51,20 +56,32 @@ public class WeaponController : MonoBehaviour
 
     private void HandleAiming()
     {
-        Vector3 mouseScreenPosition = Mouse.current.position.ReadValue();
-        Vector3 mouseWorldPosition = Camera.main.ScreenToWorldPoint(mouseScreenPosition);
-        mouseWorldPosition.z = 0f;
+        if(aimRelativeAction.activeControl != null)
+        {
+            Vector2 aim = aimRelativeAction.ReadValue<Vector2>();
 
-        Vector3 gunPos = gunTransform.position;
-        aimDirection = (mouseWorldPosition - gunPos).normalized;
-        
+            if (aim.sqrMagnitude > 0.01f)
+            {
+                aimDirection = aim.normalized;
+            }
+        } else
+        {
+            Vector2 aimPosition = aimAbsoluteAction.ReadValue<Vector2>();
+            if(aimPosition != lastAbsolutePosition)
+            {
+                lastAbsolutePosition = aimPosition;
+                Vector3 worldAimPosition = Camera.main.ScreenToWorldPoint(aimPosition);
+                aimDirection = (worldAimPosition - playerTransform.position).normalized;
+            }
+        }
+
         float angle = Mathf.Atan2(aimDirection.y, aimDirection.x) * Mathf.Rad2Deg;
         
         
         gunTransform.rotation = Quaternion.Euler(0f, 0f, angle);
         
 
-        bool flip = mouseWorldPosition.x < playerTransform.position.x;
+        bool flip = aimDirection.x < 0;
 
         Vector3 scale = playerTransform.localScale;
         scale.x = flip ? -1f : 1f;
