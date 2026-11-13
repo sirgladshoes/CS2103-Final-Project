@@ -8,7 +8,8 @@ public class Weapon : MonoBehaviour
 
     private float cooldown;
     private Transform firePoint;
-    private Rigidbody2D rb;
+    private Rigidbody2D playerRb;
+    private PlayerController player;
 
     private List<GameObject> bulletPool = new List<GameObject>();
     [SerializeField] private int poolSize = 100;
@@ -27,10 +28,10 @@ public class Weapon : MonoBehaviour
             bulletPool.Add(projectile);
         }
     }
-    public void Initialize(Transform firePointTransform, Rigidbody2D playerRb) {
+    public void Initialize(Transform firePointTransform, PlayerController player, Rigidbody2D playerRb) {
         firePoint = firePointTransform;
-        rb = playerRb;
-
+        this.player = player;
+        this.playerRb = playerRb;
     }
     
     public bool TryFire(Vector2 aimDirection) {
@@ -57,7 +58,7 @@ public class Weapon : MonoBehaviour
             if (projectile.TryGetComponent<Rigidbody2D>(out Rigidbody2D projectileRb))
             {
                 Vector2 projectileVelocity = rotation * Vector2.right * weapon.projectileSpeed;
-                projectileRb.linearVelocity = projectileVelocity + rb.linearVelocity;
+                projectileRb.linearVelocity = projectileVelocity + playerRb.linearVelocity;
             }
         }
         
@@ -79,10 +80,10 @@ public class Weapon : MonoBehaviour
     }
     
     protected void ApplyRecoil(Vector2 aimDirection) {
-        if (rb != null)
+        if (player != null)
         {
             Vector2 recoil = -aimDirection.normalized * weapon.force;
-            rb.AddForce(recoil, ForceMode2D.Impulse);
+            player.ApplyImpulse(recoil);
         }
     }
     

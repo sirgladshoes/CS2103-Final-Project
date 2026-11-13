@@ -1,4 +1,5 @@
 using Sirenix.OdinInspector;
+using UnityEditor.Localization.Plugins.XLIFF.V12;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -39,10 +40,10 @@ public class PlayerController : MonoBehaviour
     [InfoBox("Horizontal movement speed in pixels per second", InfoMessageType.None)]
     [SerializeField] private float moveSpeed = 150f;
 
-    [SerializeField] private float linearDampingInAir = 3.0f;
-    [SerializeField] private float linearDampingOnGround = 5.0f;
+    [SerializeField] private float linearDampingInAir = 0.1f;
+    [SerializeField] private float linearDampingOnGround = 10.0f;
 
-    [SerializeField] private float minDampingVelocity = 5.0f;
+    [SerializeField] private float linearDampingHorizontalInAir = 5.0f;
 
     private SpriteRenderer spriteRenderer;
     private Rigidbody2D rbody;
@@ -82,12 +83,12 @@ public class PlayerController : MonoBehaviour
             spriteRenderer.flipX = false;
         }
 
-        if (move.y > 0.4f)
+        if (move.y > 0.4f && isGrounded)
         {
             if (!wasJumping)
             {
                 wasJumping = true;
-                ApplyImpulse(new Vector2(3.0f, 2.0f));
+                ApplyImpulse(new Vector2(0.0f, 2.0f));
             }
         } else
         {
@@ -102,7 +103,7 @@ public class PlayerController : MonoBehaviour
 
         rbody.linearVelocity = new Vector2(
             horizontalInput * moveSpeed * PixelSizeUtils.PixelSize + externalVelocity.x,
-            rbody.linearVelocity.y + externalVelocity.y
+            externalVelocity.y
         );
 
         externalVelocity += Physics2D.gravity * Time.fixedDeltaTime;
@@ -110,18 +111,17 @@ public class PlayerController : MonoBehaviour
         isGrounded = rbody.IsTouching(GROUNDED_CONTACT_FILTER);
         isHittingCeiling = rbody.IsTouching(CEILING_CONTACT_FILTER);
 
-        externalVelocity = Vector2.Lerp(
-            externalVelocity,
-            Vector2.zero,
-            Mathf.Max(
-                externalVelocity.magnitude,
-                minDampingVelocity) *
-                ((isGrounded || isHittingCeiling) ? 
-                    linearDampingOnGround : linearDampingInAir)
-                    * Time.fixedDeltaTime
-        );
+        externalVelocity.x -= externalVelocity.x *
+                ((isGrounded || isHittingCeiling) ?
+                    linearDampingOnGround : linearDampingHorizontalInAir)
+                    * Time.fixedDeltaTime;
 
-        if(isGrounded)
+        externalVelocity.y -= externalVelocity.y *
+                    linearDampingInAir
+                    * Time.fixedDeltaTime;
+
+
+        if (isGrounded)
         {
             externalVelocity.y = Mathf.Max(externalVelocity.y, 0.0f);
         }

@@ -6,6 +6,7 @@ public class WeaponController : MonoBehaviour
 {
 
     [SerializeField] private Transform firePoint;
+    [SerializeField] private PlayerController player;
     [SerializeField] private Rigidbody2D rb;
     [SerializeField] private Weapon weapon;
 
@@ -38,7 +39,7 @@ public class WeaponController : MonoBehaviour
         
         if (weapon != null)
         {
-            weapon.Initialize(firePoint, rb);
+            weapon.Initialize(firePoint, player, rb);
         }
     }
 
@@ -92,7 +93,7 @@ public class WeaponController : MonoBehaviour
     public void Equip(Weapon newWeapon)
     {
         weapon = newWeapon;
-        weapon.Initialize(firePoint, rb);
+        weapon.Initialize(firePoint, player, rb);
     }
     
     

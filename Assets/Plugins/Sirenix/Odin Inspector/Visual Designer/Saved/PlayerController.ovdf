@@ -3,7 +3,7 @@ PlayerController, Assembly-CSharp
 MetaGuid:e2abb2d19cd9e504eb62c0537288eb1f
 
 # $PuBbPz5QvJDtwbgARJ2ssr
-Position: $root:11
+Position: $root:10
 + [Sirenix.OdinInspector.FoldoutGroupAttribute]
 	expanded = True
 	HasDefinedExpanded = True
@@ -52,4 +52,7 @@ Position: $Y7vpBoEK4jKF5zPQgp63KP:0
 Position: $Y7vpBoEK4jKF5zPQgp63KP:1
 
 # minDampingVelocity
+Position: $Y7vpBoEK4jKF5zPQgp63KP:2
+
+# linearDampingHorizontalInAir
 Position: $Y7vpBoEK4jKF5zPQgp63KP:2
