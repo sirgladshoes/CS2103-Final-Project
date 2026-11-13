@@ -71,7 +71,7 @@ public class WeaponController : MonoBehaviour
             {
                 lastAbsolutePosition = aimPosition;
                 Vector3 worldAimPosition = Camera.main.ScreenToWorldPoint(aimPosition);
-                aimDirection = (worldAimPosition - playerTransform.position).normalized;
+                aimDirection = ((Vector2)worldAimPosition - (Vector2)playerTransform.position).normalized;
             }
         }
 
