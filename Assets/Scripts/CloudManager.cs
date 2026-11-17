@@ -9,29 +9,33 @@ public class CloudManager : MonoBehaviour
     class Cloud {
         private Transform transform;
         private SpriteRenderer renderer;
-        private Sprite sprite;
+
         private float drift;
+        private Vector2 position;
+        private float paralaxScalar = 0.7f;
+        private Vector2 scrollStart = new Vector2(0f, 0f);
 
         public Cloud(Transform transform, SpriteRenderer renderer, Sprite sprite){
             this.transform = transform;
             this.renderer = renderer;
-            this.sprite = sprite;
             renderer.sprite = sprite;
         }
 
-        public void spawnRandom(float leftBound, float rightBound, float lowerBound, float upperBound, float driftMagnitude)
+        public void spawnRandom(float leftBound, float rightBound, float lowerBound, float upperBound, float widthBuffer, float driftMagnitude)
         {
+            scrollStart = new Vector2((rightBound+leftBound)/2, (upperBound+lowerBound)/2);
             int direction = (int) Mathf.Sign(Random.Range(-1, 1));
             drift = driftMagnitude*direction;
             float x;
-            if (direction == -1) {x = rightBound;} else {x = leftBound;}
+            if (direction == -1) {x = rightBound + Random.Range(0f, 1f)*widthBuffer;} else {x = leftBound - Random.Range(0f, 1f)*widthBuffer;}
             float randY = Random.Range(lowerBound, upperBound);
-            transform.position = new Vector2(x, randY);
+            position = new Vector2(x, randY);
         }
 
-        public void updateCloud()
+        public void updateCloud(Vector2 scrollPosition)
         {
-            transform.position = new Vector2(transform.position.x+drift*Time.deltaTime, transform.position.y);
+            position = new Vector2(position.x+drift*Time.deltaTime, position.y);
+            transform.position = position+(scrollPosition-scrollStart)*paralaxScalar;
 
         }
 
@@ -51,21 +55,22 @@ public class CloudManager : MonoBehaviour
     [SerializeField] 
     private CrossSceneReference<CinemachineCamera> camera; 
     [SerializeField] 
-    private float cloudDriftSpeed = 2f; 
+    private float cloudDriftSpeed = 2f;  
+    private float widthBuffer = 0.7f; 
 
 
     private Cloud[] clouds;
 
-    Vector2 calculateCameraSize()
+    public Vector2 calculateCameraSize()
     {
-        float aspectRatio = (float) Screen.height/Screen.width;
         //aspectRatio = 1.0f;
-        float cameraWidth = camera.Value.Lens.OrthographicSize * 2f;
-        float cameraHeight = cameraWidth/aspectRatio;
+        float cameraHeight = camera.Value.Lens.OrthographicSize * 2f;
+        float aspectRatio = Camera.main.aspect;
+        float cameraWidth = cameraHeight * aspectRatio;
         return new Vector2(cameraWidth, cameraHeight);
     }
 
-    void initializeRandomClouds()
+    public void initializeRandomClouds()
     {
         Transform myTransform = GetComponent<Transform>();
         clouds = new Cloud[cloudCount];
@@ -93,11 +98,11 @@ public class CloudManager : MonoBehaviour
         float rightBound = cam.transform.position.x + cameraSize.x/2;
         float lowerBound = cam.transform.position.y - cameraSize.y/2;
         float upperBound = cam.transform.position.y + cameraSize.y/2;
-        cloud.spawnRandom(leftBound, rightBound, lowerBound, upperBound, cloudDriftSpeed);
+        cloud.spawnRandom(leftBound, rightBound, lowerBound, upperBound, widthBuffer, cloudDriftSpeed);
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public void Start()
     {
         if (camera.Value == null)
             return;
@@ -106,7 +111,7 @@ public class CloudManager : MonoBehaviour
     }
 
     // Update is called once per frame
-    void Update()
+    public void Update()
     {
         if(camera.Value == null)
             return;
@@ -118,12 +123,14 @@ public class CloudManager : MonoBehaviour
 
         CinemachineCamera cam = camera.Value;
 
-        float leftBound = cam.transform.position.x - cameraSize.x/2;
-        float rightBound = cam.transform.position.x + cameraSize.x/2;
+        Vector2 camPosition = cam.transform.position;
+
+        float leftBound = camPosition.x - cameraSize.x/2 - widthBuffer;
+        float rightBound = camPosition.x + cameraSize.x/2 + widthBuffer;
 
         foreach(Cloud cloud in clouds)
         {
-            cloud.updateCloud();
+            cloud.updateCloud(camPosition);
             if (cloud.isOutOfBounds(leftBound, rightBound))
             {
                 spawnRandomCloud(cloud);

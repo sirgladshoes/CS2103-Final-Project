@@ -87,7 +87,7 @@ public class PlayerController : MonoBehaviour
             if (!wasJumping)
             {
                 wasJumping = true;
-                ApplyImpulse(new Vector2(0.0f, 2.0f));
+                ApplyImpulse(new Vector2(0.0f, 3.0f));
             }
         } else
         {
