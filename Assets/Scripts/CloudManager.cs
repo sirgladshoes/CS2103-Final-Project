@@ -15,14 +15,13 @@ public class CloudManager : MonoBehaviour
         private float paralaxScalar = 0.7f;
         private Vector2 scrollStart = new Vector2(0f, 0f);
 
-        public Cloud(Transform transform, SpriteRenderer renderer, Sprite sprite){
+        public Cloud(Transform transform, SpriteRenderer renderer, Sprite sprite) {
             this.transform = transform;
             this.renderer = renderer;
             renderer.sprite = sprite;
         }
 
-        public void spawnRandom(float leftBound, float rightBound, float lowerBound, float upperBound, float widthBuffer, float driftMagnitude)
-        {
+        public void spawnRandom(float leftBound, float rightBound, float lowerBound, float upperBound, float widthBuffer, float driftMagnitude) {
             scrollStart = new Vector2((rightBound+leftBound)/2, (upperBound+lowerBound)/2);
             int direction = (int) Mathf.Sign(Random.Range(-1, 1));
             drift = driftMagnitude*direction;
@@ -32,8 +31,7 @@ public class CloudManager : MonoBehaviour
             position = new Vector2(x, randY);
         }
 
-        public void updateCloud(Vector2 scrollPosition)
-        {
+        public void updateCloud(Vector2 scrollPosition) {
             position = new Vector2(position.x+drift*Time.deltaTime, position.y);
             transform.position = position+(scrollPosition-scrollStart)*paralaxScalar;
 
