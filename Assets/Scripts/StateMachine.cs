@@ -4,16 +4,13 @@ using Unity.Collections;
 using Unity.VisualScripting;
 using UnityEngine;
 
-public interface TransitionCondition
-{
-    bool shouldTransition();
-}
-
 public class StateMachine
 {
-    private Dictionary<String, StateNode> states;
+
+    private Dictionary<String, StateNode> states = new Dictionary<string, StateNode>();
     private StateNode currentState = null;
     private String currentStateName;
+    private Action<String> stateTransitionFunction = null;
     public void setState(String name)
     {
         currentStateName = name;
@@ -26,7 +23,12 @@ public class StateMachine
         states.Add(name, newState);
     }
 
-    public void addTransition(String from, String to, TransitionCondition condition)
+    public void setTransitionFunction(Action<String> transitionFunction)
+    {
+        stateTransitionFunction = transitionFunction;
+    }
+
+    public void addTransition(String from, String to, Func<bool> condition)
     {
         states[from].addConnectedState(to, condition);
     }
@@ -36,6 +38,9 @@ public class StateMachine
         String transition = currentState.getTransitionOrNull();
         if (transition != null)
         {
+            if (stateTransitionFunction != null){
+                stateTransitionFunction.Invoke(transition);
+            } 
            setState(transition);
         }
     }
@@ -48,10 +53,10 @@ public class StateMachine
 
 class StateNode
 {
-    private List<String> stateTransitions;
-    private List<TransitionCondition> transitionConditions;
+    private List<String> stateTransitions = new List<string>();
+    private List<Func<bool>> transitionConditions = new List<Func<bool>>();
 
-    public void addConnectedState(String state, TransitionCondition transitionCondition)
+    public void addConnectedState(String state, Func<bool> transitionCondition)
     {
         stateTransitions.Add(state);
         transitionConditions.Add(transitionCondition);
@@ -61,7 +66,7 @@ class StateNode
     {
         for(int i = 0; i < stateTransitions.Count; i++)
         {
-            if (transitionConditions[i].shouldTransition())
+            if (transitionConditions[i].Invoke())
             {
                 return stateTransitions[i];
             }
