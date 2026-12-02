@@ -267,7 +267,6 @@ MonoBehaviour:
     key: 7b87347c431a480bba7eed5f3267ba12
     globalObjectId: GlobalObjectId_V1-2-fe95e8a1429c9cc44a9f763c1fc24a22-151915842-0
   cloudDriftSpeed: 0.05
-  widthBuffer: 0
 --- !u!4 &2108049735
 Transform:
   m_ObjectHideFlags: 0

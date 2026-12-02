@@ -286,85 +286,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &103494881 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 822890258248090683, guid: 266745b9d7417ad408078d6a6096ccc5, type: 3}
-  m_PrefabInstance: {fileID: 1539296493}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &103494888
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 103494881}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0548c7ea26e45f44a926fb385da0b30a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
-  maxHealth: 10
---- !u!61 &103494889
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 103494881}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 1
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.16, y: 0.16}
-    newSize: {x: 0.16, y: 0.16}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Size: {x: 0.16, y: 0.16}
-  m_EdgeRadius: 0
---- !u!114 &103494890
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 103494881}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f27a19baf500d6447b367910a7209804, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EyeballEnemy
-  player:
-    key: d8cf1c34a6ff4cf1b3978f376ffa2374
-    globalObjectId: GlobalObjectId_V1-2-1370bd03d7ed0d644ae57ffe3e9b62cd-7875253067391178062-4565178500280864138
 --- !u!1 &205682817
 GameObject:
   m_ObjectHideFlags: 0
@@ -1367,16 +1288,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 822890258248090683, guid: 266745b9d7417ad408078d6a6096ccc5, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 103494888}
-    - targetCorrespondingSourceObject: {fileID: 822890258248090683, guid: 266745b9d7417ad408078d6a6096ccc5, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 103494889}
-    - targetCorrespondingSourceObject: {fileID: 822890258248090683, guid: 266745b9d7417ad408078d6a6096ccc5, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 103494890}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 266745b9d7417ad408078d6a6096ccc5, type: 3}
 --- !u!1 &1931961583
 GameObject:

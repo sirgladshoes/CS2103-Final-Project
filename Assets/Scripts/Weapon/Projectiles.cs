@@ -45,7 +45,6 @@ public class Projectiles : MonoBehaviour
         if (!collision.CompareTag(tag))
         {
             if (collision.TryGetComponent<DamageComponent>(out DamageComponent damageComp)){
-                print("good");
                 damageComp.takeDamage(damage);
             }
         }

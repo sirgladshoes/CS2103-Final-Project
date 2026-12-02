@@ -5,6 +5,8 @@ public class EyeballEnemy : MonoBehaviour
 { 
     [SerializeField]
     private CrossSceneReference<Transform> player;
+    [SerializeField]
+    private Transform firepoint;
     private StateMachine sm;
     private float stateTimer = 0;
 
@@ -15,10 +17,14 @@ public class EyeballEnemy : MonoBehaviour
     private float attackDistance = 1f;
 
     private Rigidbody2D rbody;
+    private Weapon weapon;
+    private Vector2 direction;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         rbody = GetComponent<Rigidbody2D>();
+        weapon = GetComponent<Weapon>();
+        weapon.Initialize(firepoint, null, rbody);
 
         sm = new StateMachine();
         sm.setTransitionFunction(onStateTransition);
@@ -38,7 +44,7 @@ public class EyeballEnemy : MonoBehaviour
         stateTimer = 0;
         if (nextState == "attack")
         {
-            
+            spawnProjectile();
         }
     } 
 
@@ -52,8 +58,10 @@ public class EyeballEnemy : MonoBehaviour
         switch (state)
         {
             case "move":
-                Vector2 direction = Vector2.Normalize(player.Value.position - transform.position);
+                Vector2 player_dir = Vector2.Normalize(player.Value.position - transform.position);
+                direction = player_dir;
                 rbody.linearVelocity = direction;
+                transform.localScale = new Vector3(Math.Sign(direction.x), 1, 1);
                 break;
             default:
                 rbody.linearVelocity = Vector2.zero;
@@ -61,5 +69,10 @@ public class EyeballEnemy : MonoBehaviour
 
                 
         }
+    }
+
+    void spawnProjectile()
+    {
+        weapon.TryFire(direction);
     }
 }
