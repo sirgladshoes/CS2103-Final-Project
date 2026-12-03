@@ -41,12 +41,18 @@ public class Projectiles : MonoBehaviour
 */
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        print(collision.CompareTag(tag));
         if (!collision.CompareTag(tag))
         {
             if (collision.TryGetComponent<DamageComponent>(out DamageComponent damageComp)){
                 damageComp.takeDamage(damage);
             }
         }
+        Destroy(gameObject);
     }
+
+    private void OCollisionEnter2D(Collision2D collision)
+    {
+        Destroy(gameObject);
+    }
+
 }
