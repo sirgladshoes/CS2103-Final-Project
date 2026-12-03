@@ -14,7 +14,7 @@ public class EyeballEnemy : MonoBehaviour
     private float telegraphDuration = 0.5f;
     private float attackDuration = 0.2f;
     private float agroDistance = 2f;
-    private float attackDistance = 1f;
+    private float attackDistance = 1.5f;
 
     private Rigidbody2D rbody;
     private Weapon weapon;

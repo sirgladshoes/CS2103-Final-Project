@@ -46,13 +46,8 @@ public class Projectiles : MonoBehaviour
             if (collision.TryGetComponent<DamageComponent>(out DamageComponent damageComp)){
                 damageComp.takeDamage(damage);
             }
+            Destroy(gameObject);
         }
-        Destroy(gameObject);
-    }
-
-    private void OCollisionEnter2D(Collision2D collision)
-    {
-        Destroy(gameObject);
     }
 
 }
