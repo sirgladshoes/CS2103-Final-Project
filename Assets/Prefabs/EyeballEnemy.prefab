@@ -215,7 +215,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0548c7ea26e45f44a926fb385da0b30a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  maxHealth: 10
+  maxHealth: 1
 --- !u!61 &3237375132995699735
 BoxCollider2D:
   m_ObjectHideFlags: 0

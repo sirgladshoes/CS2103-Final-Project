@@ -15,7 +15,7 @@ MonoBehaviour:
   weaponName: 
   sprite: {fileID: 1098179606456428539, guid: a21f2629c2a0d71498c098dcc909f720, type: 3}
   fireRate: 0.3
-  force: 5
+  force: 7
   automatic: 0
   projectile: {fileID: 6064983488804502, guid: 32790c00d7eaad9449ccc25bb67f51e3, type: 3}
   projectileSpeed: 20
