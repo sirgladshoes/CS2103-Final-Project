@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using UnityEngine;
 
 public class Weapon : MonoBehaviour
@@ -36,6 +37,12 @@ public class Weapon : MonoBehaviour
         firePoint = firePointTransform;
         this.player = player;
         this.playerRb = playerRb;
+    }
+
+    public void Initialize(Transform firePointTransform, Rigidbody2D rb)
+    {
+        firePoint = firePointTransform;
+        playerRb = rb;
     }
 
     public void SetData(WeaponMaker newWeapon)
@@ -86,8 +93,10 @@ public class Weapon : MonoBehaviour
 
     private GameObject GetBullet()
     {
-        foreach (GameObject bullet in bulletPool)
+        using IEnumerator<GameObject> enumerator = bulletPool.GetEnumerator();
+        while (enumerator.MoveNext())
         {
+            GameObject bullet = enumerator.Current;
             if (bullet != null && !bullet.activeInHierarchy)
                 return bullet;
         }

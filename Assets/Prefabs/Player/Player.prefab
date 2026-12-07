@@ -1,4 +1,4 @@
-﻿%YAML 1.1
+%YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
 --- !u!1 &5735174616886044247
 GameObject:
@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 1144701886416395161}
   - component: {fileID: 8862441542879738383}
   - component: {fileID: 7612167204281770015}
+  - component: {fileID: 4995229783562125509}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -232,17 +233,37 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EndlessLevelGenerator
   enemyPrefab: {fileID: 822890258248090683, guid: 266745b9d7417ad408078d6a6096ccc5, type: 3}
+  obstaclePrefab: {fileID: 2417611150052874724, guid: 05d4929ee3c66194e88a9c39c0909b23, type: 3}
   weaponUnlocks:
   - {fileID: 11400000, guid: d90c21f0b45e4cb49d05643a6af14ef1, type: 2}
-  - {fileID: 11400000, guid: e15cd7a760a74803b899c6f87e5f6d48, type: 2}
   - {fileID: 11400000, guid: 1e8a3b1465294d44b17a4eb9dcf0df1c, type: 2}
+  - {fileID: 11400000, guid: e15cd7a760a74803b899c6f87e5f6d48, type: 2}
+  - {fileID: 11400000, guid: 8891009961dfab845b6bb3019a2ed288, type: 2}
   areaHeight: 12
   halfAreaHeight: 6
   startPlatformSpacing: 0.68
   platformSpacingIncrease: 0.12
+  platformsBetweenEnemies: 4
+  baseSmallPlatformWidth: 0.7
+  minSmallPlatformWidth: 0.46
+  playerWidthMultiplier: 2.2
+  smallPlatformScaleStep: 0.3
+  smallPlatformHorizontalFactor: 0.38
   bossSpawnLead: 2.4
   bossHeight: 60
-  platformsBetweenEnemies: 4
+--- !u!114 &4995229783562125509
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5735174616886044247}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0548c7ea26e45f44a926fb385da0b30a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DamageComponent
+  maxHealth: 10
 --- !u!1 &6889317922886107935
 GameObject:
   m_ObjectHideFlags: 0
@@ -376,10 +397,9 @@ Transform:
   m_GameObject: {fileID: 7364259621236558785}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.045, y: 0, z: 0}
+  m_LocalPosition: {x: 0.1, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 5011448943185196671}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-
