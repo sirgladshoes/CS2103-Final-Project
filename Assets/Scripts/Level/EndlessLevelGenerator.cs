@@ -171,10 +171,15 @@ public class EndlessLevelGenerator : MonoBehaviour
             Mathf.Max(0, Mathf.FloorToInt(player.transform.position.y / halfAreaHeight))
         );
 
-        while (unlockedWeaponCount < targetCount)
+        List<WeaponMaker> weaponUnlockQueue = new List<WeaponMaker>();
+        for(int i = 0; i< targetCount; i++){
+            weaponUnlockQueue.Add(weaponUnlocks[i]);
+        }
+        
+        while (weaponUnlockQueue.Count > 0)
         {
-            weaponController.UnlockWeapon(weaponUnlocks[unlockedWeaponCount]);
-            unlockedWeaponCount++;
+            weaponController.UnlockWeapon(weaponUnlockQueue[0]);
+            weaponUnlockQueue.RemoveAt(0);
         }
     }
 
