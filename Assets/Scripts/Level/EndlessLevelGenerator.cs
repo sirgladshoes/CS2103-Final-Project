@@ -250,7 +250,6 @@ public class EndlessLevelGenerator : MonoBehaviour
     {
         GameObject obs = Instantiate(obstaclePrefab, new Vector3(x, y, 0f), Quaternion.identity);
         obs.name = "Generated Obstacle";
-        obs.transform.localScale = Vector3.one * Random.Range(0.16f, 0.24f);
         spawnedObjects.Add(obs);
     }
 
