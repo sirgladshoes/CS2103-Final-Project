@@ -17,7 +17,7 @@ MonoBehaviour:
   fireRate: 0
   force: 0
   automatic: 0
-  projectile: {fileID: 6064983488804502, guid: 32790c00d7eaad9449ccc25bb67f51e3, type: 3}
-  projectileSpeed: 2
+  projectile: {fileID: 6064983488804502, guid: a9a51db01fb6b3349a02d186cb81a36f, type: 3}
+  projectileSpeed: 1
   pellets: 1
   spread: 0
