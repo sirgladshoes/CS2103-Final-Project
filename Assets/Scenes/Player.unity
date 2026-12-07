@@ -241,6 +241,24 @@ MonoBehaviour:
     key: d8cf1c34a6ff4cf1b3978f376ffa2374
     globalObjectId: GlobalObjectId_V1-2-8c9cfa26abfee488c85f1582747f6a02-7875253067391178062-4565178500280864138
   followFlags: 2
+--- !u!1 &1006761554 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5735174616886044247, guid: 5b56e2a7da60c6d4db63f40db7b8bf2d, type: 3}
+  m_PrefabInstance: {fileID: 4565178500280864138}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1006761563
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1006761554}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0548c7ea26e45f44a926fb385da0b30a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DamageComponent
+  maxHealth: 10
 --- !u!1001 &4565178500280864138
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -253,6 +271,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 7612167204281770015, guid: 5b56e2a7da60c6d4db63f40db7b8bf2d, type: 3}
+      propertyPath: weaponUnlocks.Array.size
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 7612167204281770015, guid: 5b56e2a7da60c6d4db63f40db7b8bf2d, type: 3}
+      propertyPath: 'weaponUnlocks.Array.data[1]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 1e8a3b1465294d44b17a4eb9dcf0df1c, type: 2}
+    - target: {fileID: 7612167204281770015, guid: 5b56e2a7da60c6d4db63f40db7b8bf2d, type: 3}
+      propertyPath: 'weaponUnlocks.Array.data[2]'
+      value: 
+      objectReference: {fileID: 11400000, guid: e15cd7a760a74803b899c6f87e5f6d48, type: 2}
+    - target: {fileID: 7612167204281770015, guid: 5b56e2a7da60c6d4db63f40db7b8bf2d, type: 3}
+      propertyPath: 'weaponUnlocks.Array.data[3]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 8891009961dfab845b6bb3019a2ed288, type: 2}
     - target: {fileID: 7875253067391178062, guid: 5b56e2a7da60c6d4db63f40db7b8bf2d, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -296,7 +330,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5735174616886044247, guid: 5b56e2a7da60c6d4db63f40db7b8bf2d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1006761563}
   m_SourcePrefab: {fileID: 100100000, guid: 5b56e2a7da60c6d4db63f40db7b8bf2d, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:

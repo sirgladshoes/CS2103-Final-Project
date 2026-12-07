@@ -1,10 +1,14 @@
-﻿using UnityEngine;
+﻿using System;
+using UnityEngine;
+using UnityEngine.Events;
 
 public class DamageComponent : MonoBehaviour
 {
-    [SerializeField] private float maxHealth = 10f;
+    [SerializeField] 
+    private float maxHealth = 10f;
+    [SerializeField]
+    public Action onDeathEvent;
     private float health;
-
     private void Start()
     {
         if (health <= 0f)
@@ -17,10 +21,15 @@ public class DamageComponent : MonoBehaviour
         health = value;
     }
 
+    public void resetHealth()
+    {
+        health = maxHealth;
+    }
+
     public void takeDamage(float damage)
     {
         health -= damage;
         if (health <= 0f)
-            Destroy(gameObject);
+            onDeathEvent?.Invoke();
     }
 }

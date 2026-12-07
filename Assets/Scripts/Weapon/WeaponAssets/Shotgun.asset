@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Shotgun
   m_EditorClassIdentifier: Assembly-CSharp::WeaponMaker
   weaponName: Shotgun
-  sprite: {fileID: 1098179606456428539, guid: a21f2629c2a0d71498c098dcc909f720, type: 3}
+  sprite: {fileID: -8292445918658584504, guid: 97cf1120534fb8345a8eeae0c883e606, type: 3}
   fireRate: 0.65
   force: 7.5
   automatic: 0

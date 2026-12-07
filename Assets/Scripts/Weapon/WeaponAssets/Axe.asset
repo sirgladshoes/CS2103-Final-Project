@@ -10,13 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 05cb22c1bb23f574fbcbcd084ecc8602, type: 3}
-  m_Name: Launcher
+  m_Name: Axe
   m_EditorClassIdentifier: Assembly-CSharp::WeaponMaker
-  weaponName: Launcher
-  sprite: {fileID: 1098179606456428539, guid: a21f2629c2a0d71498c098dcc909f720, type: 3}
-  fireRate: 1.1
-  force: 13
-  automatic: 0
+  weaponName: Axe
+  sprite: {fileID: 8134722580099974002, guid: 2a97895bd8833c24e8b1a60d562ce0ef, type: 3}
+  fireRate: 0.2
+  force: 5
+  automatic: 1
   projectile: {fileID: 6064983488804502, guid: 32790c00d7eaad9449ccc25bb67f51e3, type: 3}
   projectileSpeed: 12
   pellets: 1

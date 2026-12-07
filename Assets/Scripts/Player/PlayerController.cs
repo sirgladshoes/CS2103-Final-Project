@@ -34,11 +34,13 @@ public class PlayerController : MonoBehaviour
         maxNormalAngle = 280f
     };
 
+    
     [SerializeField] private float moveSpeed = 150f;
     [SerializeField] private float linearDampingInAir = 0.1f;
     [SerializeField] private float linearDampingOnGround = 10.0f;
     [SerializeField] private float linearDampingHorizontalInAir = 5.0f;
 
+    private DamageComponent damageComp;
     private SpriteRenderer spriteRenderer;
     private Rigidbody2D rbody;
     private InputAction moveAction;
@@ -59,6 +61,8 @@ public class PlayerController : MonoBehaviour
 
     private void Awake()
     {
+        damageComp = GetComponent<DamageComponent>();
+        damageComp.onDeathEvent += ResetToBottom;
         spriteRenderer = GetComponent<SpriteRenderer>();
         rbody = GetComponent<Rigidbody2D>();
         playerCollider = GetComponent<Collider2D>();
@@ -83,9 +87,6 @@ public class PlayerController : MonoBehaviour
     private void FixedUpdate()
     {
         if (rbody == null)
-            return;
-
-        if (CheckHazardContact())
             return;
 
         externalVelocity += Physics2D.gravity * Time.fixedDeltaTime;
@@ -150,9 +151,7 @@ public class PlayerController : MonoBehaviour
 
     public void ResetToBottom()
     {
-        if (Time.time - lastDeathTime < 0.5f)
-            return;
-
+        damageComp.resetHealth();
         lastDeathTime = Time.time;
         externalVelocity = Vector2.zero;
         horizontalInput = 0f;
@@ -166,41 +165,6 @@ public class PlayerController : MonoBehaviour
             generator.ResetRun();
     }
 
-    private void OnTriggerEnter2D(Collider2D collision)
-    {
-        if (IsHazard(collision.gameObject))
-            ResetToBottom();
-    }
-
-    private void OnCollisionEnter2D(Collision2D collision)
-    {
-        if (IsHazard(collision.gameObject))
-            ResetToBottom();
-    }
-
-    private bool IsHazard(GameObject target)
-    {
-        return target.GetComponentInParent<EyeballEnemy>() != null || target.name == "Generated Obstacle";
-    }
-
-    private bool CheckHazardContact()
-    {
-        if (playerCollider == null || Time.time - lastDeathTime < 0.5f)
-            return false;
-
-        int contactCount = playerCollider.Overlap(HAZARD_CONTACT_FILTER, contactResults);
-        for (int i = 0; i < contactCount; i++)
-        {
-            Collider2D contact = contactResults[i];
-            if (contact != null && IsHazard(contact.gameObject))
-            {
-                ResetToBottom();
-                return true;
-            }
-        }
-
-        return false;
-    }
 
     private void FindGameBorder()
     {

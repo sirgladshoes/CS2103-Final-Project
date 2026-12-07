@@ -6,7 +6,16 @@ public class EyeballEnemy : MonoBehaviour
     [SerializeField]
     private CrossSceneReference<Transform> player;
     [SerializeField]
+    private DamageComponent damageComp;
+    [SerializeField]
     private Transform firepoint;
+    [SerializeField]
+    private Sprite idleSprite;
+    [SerializeField]
+    private Sprite telegraphSprite;
+    [SerializeField]
+    private Sprite attackSprite;
+    private SpriteRenderer spriteRenderer;
     private StateMachine sm;
     private float stateTimer = 0;
 
@@ -22,7 +31,11 @@ public class EyeballEnemy : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        damageComp = GetComponent<DamageComponent>();
+        damageComp.onDeathEvent += () => Destroy(gameObject);
+
         rbody = GetComponent<Rigidbody2D>();
+        spriteRenderer = GetComponent<SpriteRenderer>();
         weapon = GetComponent<Weapon>();
         weapon.Initialize(firepoint, null, rbody);
 
@@ -45,6 +58,15 @@ public class EyeballEnemy : MonoBehaviour
         if (nextState == "attack")
         {
             spawnProjectile();
+            spriteRenderer.sprite = attackSprite;
+        }
+        else if (nextState == "telegraph")
+        {
+            spriteRenderer.sprite = telegraphSprite;
+        }
+        else
+        {
+            spriteRenderer.sprite = idleSprite;
         }
     } 
 
