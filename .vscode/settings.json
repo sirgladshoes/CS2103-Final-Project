@@ -68,6 +68,5 @@
     "explorer.fileNesting.patterns": {
         "*.sln": "*.csproj",
         "*.slnx": "*.csproj"
-    },
-    "dotnet.defaultSolution": "CS2103-Final-Project.slnx"
+    }
 }
