@@ -6,6 +6,7 @@ public class EndlessLevelGenerator : MonoBehaviour
     [Header("Prefabs & Unlocks")]
     [SerializeField] private GameObject enemyPrefab;
     [SerializeField] private GameObject obstaclePrefab;
+    [SerializeField] private GameObject smallPlatformPrefab;
     [SerializeField] private WeaponMaker[] weaponUnlocks;
 
     [Header("World & Pacing")]
@@ -298,13 +299,19 @@ public class EndlessLevelGenerator : MonoBehaviour
 
     private GameObject CreatePlatform(float x, float y, float width, int areaIdx, bool trackObject = true)
     {
-        GameObject plat = Instantiate(platformSource, new Vector3(x, y, platformSource.transform.position.z), Quaternion.identity);
+        GameObject platformObj;
+        if (Random.Range(0f, 1f) < 0.5) 
+        {
+            platformObj = platformSource;
+        } 
+        else 
+        {
+            platformObj = smallPlatformPrefab;
+        }
+        GameObject plat = Instantiate(platformObj, new Vector3(x, y, platformObj.transform.position.z), Quaternion.identity);
         plat.name = "Generated Platform";
         plat.transform.localScale = new Vector3(width / baseGroundWidth, 1f, 1f);
 
-        BoxCollider2D box = plat.GetComponent<BoxCollider2D>();
-        box.size = new Vector2(baseGroundWidth, baseGroundHeight);
-        box.offset = baseGroundOffset;
 
         plat.GetComponent<SpriteRenderer>().color = platformColors[areaIdx % platformColors.Length];
 
