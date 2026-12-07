@@ -276,10 +276,6 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2417611150052874724, guid: 05d4929ee3c66194e88a9c39c0909b23, type: 3}
     - target: {fileID: 7612167204281770015, guid: 5b56e2a7da60c6d4db63f40db7b8bf2d, type: 3}
-      propertyPath: smallPlatformPrefab
-      value: 
-      objectReference: {fileID: 2417611150052874724, guid: 5e440e4876afe7f4c8cd477bad696c9a, type: 3}
-    - target: {fileID: 7612167204281770015, guid: 5b56e2a7da60c6d4db63f40db7b8bf2d, type: 3}
       propertyPath: weaponUnlocks.Array.size
       value: 4
       objectReference: {fileID: 0}
