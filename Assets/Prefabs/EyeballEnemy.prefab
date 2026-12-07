@@ -215,7 +215,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0548c7ea26e45f44a926fb385da0b30a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  maxHealth: 1
+  maxHealth: 3
 --- !u!61 &3237375132995699735
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -277,6 +277,7 @@ MonoBehaviour:
   player:
     key: d8cf1c34a6ff4cf1b3978f376ffa2374
     globalObjectId: GlobalObjectId_V1-2-1370bd03d7ed0d644ae57ffe3e9b62cd-7875253067391178062-4565178500280864138
+  damageComp: {fileID: 0}
   firepoint: {fileID: 8721292853631987927}
   idleSprite: {fileID: -1171586697559796679, guid: f94333557295c6a4fa30829ec8fa9bb8, type: 3}
   telegraphSprite: {fileID: -6939333978973604860, guid: f94333557295c6a4fa30829ec8fa9bb8, type: 3}
