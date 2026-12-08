@@ -233,6 +233,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EndlessLevelGenerator
   enemyPrefab: {fileID: 822890258248090683, guid: 266745b9d7417ad408078d6a6096ccc5, type: 3}
+  dashEnemyPrefab: {fileID: 822890258248090683, guid: 19a4c1ff2b56be44ba05e582d3f65364, type: 3}
+  smallPlatform: {fileID: 2417611150052874724, guid: 5e440e4876afe7f4c8cd477bad696c9a, type: 3}
   obstaclePrefab: {fileID: 2417611150052874724, guid: 05d4929ee3c66194e88a9c39c0909b23, type: 3}
   weaponUnlocks:
   - {fileID: 11400000, guid: d90c21f0b45e4cb49d05643a6af14ef1, type: 2}
@@ -361,7 +363,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 1
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 1098179606456428539, guid: a21f2629c2a0d71498c098dcc909f720, type: 3}
+  m_Sprite: {fileID: 9080662666104208567, guid: 7599394e724e60749b513f94b39eeab0, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0

@@ -123,8 +123,9 @@ public class PlayerController : MonoBehaviour
         if (mainCamera != null && mainCamera.orthographic)
         {
             if (gameBorder == null)
+            {
                 FindGameBorder();
-
+            }
             float cameraDepth = Mathf.Abs(mainCamera.transform.position.z - transform.position.z);
             float leftEdge = mainCamera.ViewportToWorldPoint(new Vector3(0f, 0.5f, cameraDepth)).x;
             float rightEdge = mainCamera.ViewportToWorldPoint(new Vector3(1f, 0.5f, cameraDepth)).x;
@@ -159,7 +160,9 @@ public class PlayerController : MonoBehaviour
     public void ResetToBottom()
     {
         if (Time.time - lastDeathTime < 0.25f)
+        {
             return;
+        }
 
         damageComp.resetHealth();
         lastDeathTime = Time.time;
@@ -172,7 +175,9 @@ public class PlayerController : MonoBehaviour
 
         EndlessLevelGenerator generator = GetComponent<EndlessLevelGenerator>();
         if (generator != null)
+        {
             generator.ResetRun();
+        }
     }
 
 

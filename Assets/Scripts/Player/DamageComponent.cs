@@ -11,8 +11,7 @@ public class DamageComponent : MonoBehaviour
     private float health;
     private void Start()
     {
-        if (health <= 0f)
-            health = maxHealth;
+        health = maxHealth;
     }
 
     public void SetMaxHealth(float value)
@@ -35,6 +34,8 @@ public class DamageComponent : MonoBehaviour
     {
         health -= damage;
         if (health <= 0f)
+        {
             onDeathEvent?.Invoke();
+        }
     }
 }

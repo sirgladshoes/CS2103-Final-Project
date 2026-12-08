@@ -7,8 +7,6 @@ public class DashEnemy : Enemy
     private float dashSpeed = 2f;
 
 
-
-
     // Update is called once per frame
     void FixedUpdate()
     {

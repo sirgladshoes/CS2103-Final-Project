@@ -5,6 +5,8 @@ public class EndlessLevelGenerator : MonoBehaviour
 {
     [Header("Prefabs & Unlocks")]
     [SerializeField] private GameObject enemyPrefab;
+    [SerializeField] private GameObject dashEnemyPrefab;
+    [SerializeField] private GameObject smallPlatform;
     [SerializeField] private GameObject obstaclePrefab;
     [SerializeField] private WeaponMaker[] weaponUnlocks;
 
@@ -334,13 +336,19 @@ public class EndlessLevelGenerator : MonoBehaviour
 
     private GameObject CreatePlatform(float x, float y, float width, int areaIdx, bool trackObject = true)
     {
-        GameObject plat = Instantiate(platformSource, new Vector3(x, y, platformSource.transform.position.z), Quaternion.identity);
+        GameObject platformObject;
+        if (Random.Range(0f, 1f) < 0.5f)
+        {
+            platformObject = platformSource;
+        }
+        else
+        {
+            platformObject = smallPlatform;
+        }
+        GameObject plat = Instantiate(platformObject, new Vector3(x, y, platformObject.transform.position.z), Quaternion.identity);
         plat.name = "Generated Platform";
         plat.transform.localScale = new Vector3(width / baseGroundWidth, 1f, 1f);
 
-        BoxCollider2D box = plat.GetComponent<BoxCollider2D>();
-        box.size = new Vector2(baseGroundWidth, baseGroundHeight);
-        box.offset = baseGroundOffset;
 
         plat.GetComponent<SpriteRenderer>().color = platformColors[areaIdx % platformColors.Length];
 
@@ -352,7 +360,16 @@ public class EndlessLevelGenerator : MonoBehaviour
 
     private void CreateEnemy(float x, float y, int areaIdx)
     {
-        GameObject mob = Instantiate(enemyPrefab, new Vector3(x, y, 0f), Quaternion.identity);
+        GameObject prefab;
+        if(Random.Range(0f, 1f) < 0.5)
+        {
+            prefab = enemyPrefab;
+        }
+        else
+        {
+            prefab = dashEnemyPrefab;
+        }
+        GameObject mob = Instantiate(prefab, new Vector3(x, y, 0f), Quaternion.identity);
         mob.name = $"Area {areaIdx} Enemy";
         mob.transform.localScale *= 1f + Mathf.Min(areaIdx, 3) * 0.12f;
         spawnedObjects.Add(mob);

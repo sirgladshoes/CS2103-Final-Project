@@ -110,12 +110,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DashEnemy
   player:
-    key: 
-    globalObjectId: 
+    key: d8cf1c34a6ff4cf1b3978f376ffa2374
+    globalObjectId: GlobalObjectId_V1-2-1370bd03d7ed0d644ae57ffe3e9b62cd-7875253067391178062-4565178500280864138
   idleSprite: {fileID: -7368359487935296947, guid: 5612363047da49b41ba4791a771be201, type: 3}
   telegraphSprite: {fileID: 7012799285740308331, guid: 5612363047da49b41ba4791a771be201, type: 3}
   attackSprite: {fileID: -6483572973262345589, guid: 5612363047da49b41ba4791a771be201, type: 3}
   moveSpeed: 1
+  stateTimer: 0
+  attackCooldown: 1
+  telegraphDuration: 0.5
+  attackDuration: 0.2
+  agroDistance: 2
+  attackDistance: 1.5
   dashSpeed: 2
 --- !u!114 &4883715204900394367
 MonoBehaviour:

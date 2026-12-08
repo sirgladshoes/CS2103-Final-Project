@@ -60,20 +60,4 @@ public abstract class Enemy : MonoBehaviour
         }
     }
 
-    protected void OnCollisionEnter2D(Collision2D collision)
-    {
-        ResetPlayerOnContact(collision.collider);
-    }
-
-    protected void OnTriggerEnter2D(Collider2D collision)
-    {
-        ResetPlayerOnContact(collision);
-    }
-
-    private void ResetPlayerOnContact(Collider2D collider)
-    {
-        PlayerController playerController = collider.GetComponentInParent<PlayerController>();
-        if (playerController != null)
-            playerController.ResetToBottom();
-    }
 }

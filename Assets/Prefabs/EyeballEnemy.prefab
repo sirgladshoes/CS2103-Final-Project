@@ -25,7 +25,7 @@ Transform:
   m_GameObject: {fileID: 797352095541344581}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.144, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -277,11 +277,17 @@ MonoBehaviour:
   player:
     key: d8cf1c34a6ff4cf1b3978f376ffa2374
     globalObjectId: GlobalObjectId_V1-2-1370bd03d7ed0d644ae57ffe3e9b62cd-7875253067391178062-4565178500280864138
-  damageComp: {fileID: 0}
-  firepoint: {fileID: 8721292853631987927}
   idleSprite: {fileID: -1171586697559796679, guid: f94333557295c6a4fa30829ec8fa9bb8, type: 3}
   telegraphSprite: {fileID: -6939333978973604860, guid: f94333557295c6a4fa30829ec8fa9bb8, type: 3}
   attackSprite: {fileID: -6451954512735433191, guid: f94333557295c6a4fa30829ec8fa9bb8, type: 3}
+  moveSpeed: 1
+  stateTimer: 0
+  attackCooldown: 1
+  telegraphDuration: 0.5
+  attackDuration: 0.2
+  agroDistance: 2
+  attackDistance: 1.5
+  firepoint: {fileID: 8721292853631987927}
 --- !u!114 &899605004987146392
 MonoBehaviour:
   m_ObjectHideFlags: 0
