@@ -105,10 +105,7 @@ public class EndlessLevelGenerator : MonoBehaviour
         RefreshArea();
         RefreshBoss();
         BuildPlatforms();
-        float cutoffY = player.transform.position.y - cam.orthographicSize * 3f;
-        if (checkpointPlatform != null)
-            cutoffY = Mathf.Max(cutoffY, checkpointPlatform.transform.position.y - cam.orthographicSize);
-        PruneBelowCutoff(cutoffY);
+
         hud.UpdateScore(player.transform.position.y);
     }
 
@@ -501,6 +498,7 @@ public class EndlessLevelGenerator : MonoBehaviour
         nextCheckpointY = platform.transform.position.y + areaHeight;
         hud.ShowPopup("CHECKPOINT");
         PlaceCheckpointPickup();
+        PruneBelowCutoff(checkpointPlatform.transform.position.y);
     }
 
     private void RebuildFuturePlatforms()
