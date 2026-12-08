@@ -7,7 +7,12 @@ public class DashEnemy : Enemy
     private float dashSpeed = 2f;
 
 
-    // Update is called once per frame
+    /// <summary>
+    /// enemy logic using a statemachine
+    /// move: looks at player, moves directly toward them
+    /// attack: dashes in the current direction
+    /// everything else: stand still
+    /// </summary>
     void FixedUpdate()
     {
         stateTimer+=Time.fixedDeltaTime;

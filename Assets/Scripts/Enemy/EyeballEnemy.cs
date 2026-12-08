@@ -6,7 +6,11 @@ public class EyeballEnemy : Enemy
 {
     [SerializeField] private Transform firepoint;
     private Weapon weapon;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    
+    /// <summary>
+    /// set up statemahine and compoenents
+    /// additionaly initializes the enemies weapon
+    /// </summary>
     protected override void Start()
     {   
         base.Start();
@@ -16,12 +20,16 @@ public class EyeballEnemy : Enemy
         
     }
 
+    /// <summary>
+    /// sets the sprite for each state and fires a projectile when entering attack state
+    /// </summary>
+    /// <param name="nextState">the name of the state entered</param>
     protected override void onStateTransition(String nextState)
     {
         stateTimer = 0;
         if (nextState == "attack")
         {
-            spawnProjectile();
+            weapon.TryFire(direction);
             spriteRenderer.sprite = attackSprite;
         }
         else if (nextState == "telegraph")
@@ -35,7 +43,11 @@ public class EyeballEnemy : Enemy
     } 
 
 
-    // Update is called once per frame
+    /// <summary>
+    /// calls enemy logic using a statemachine
+    /// move: move directly towards the player
+    /// everything else: do nothing
+    /// </summary>
     void FixedUpdate()
     {
         stateTimer+=Time.fixedDeltaTime;
@@ -55,11 +67,6 @@ public class EyeballEnemy : Enemy
 
                 
         }
-    }
-
-    void spawnProjectile()
-    {
-        weapon.TryFire(direction);
     }
 
 }

@@ -10,6 +10,9 @@ public class Projectiles : MonoBehaviour
     private Rigidbody2D projectileBody;
     private GameObject owner;
 
+    /// <summary>
+    /// assigns components
+    /// </summary>
     private void Awake()
     {
         projectileBody = GetComponent<Rigidbody2D>();
@@ -17,7 +20,9 @@ public class Projectiles : MonoBehaviour
         GameObject border = GameObject.Find("Game Borders");
         Collider2D borderCollider = border != null ? border.GetComponent<Collider2D>() : null;
         if (projectileCollider != null && borderCollider != null)
+        {
             Physics2D.IgnoreCollision(projectileCollider, borderCollider, true);
+        }
     }
 
     private void OnEnable()
@@ -31,6 +36,9 @@ public class Projectiles : MonoBehaviour
         Deactivate();
     }
 
+    /// <summary>
+    /// updates the projectiles position
+    /// </summary>
     private void Update()
     {
         Camera mainCamera = Camera.main;
@@ -55,6 +63,9 @@ public class Projectiles : MonoBehaviour
             transform.position = position;
     }
 
+    /// <summary>
+    /// deactivates the projectile and returns it to the pool
+    /// </summary>
     private void Deactivate()
     {
         if (lifeRoutine != null)
@@ -66,11 +77,20 @@ public class Projectiles : MonoBehaviour
         gameObject.SetActive(false);
     }
 
+    /// <summary>
+    /// assigns the projectile owner
+    /// </summary>
+    /// <param name="projectileOwner">the owner to assign</param>
     public void SetOwner(GameObject projectileOwner)
     {
         owner = projectileOwner;
     }
 
+    /// <summary>
+    /// deals damage to a damage compoenent if it exists and doesnt share a tag
+    /// also deactivates projectile
+    /// </summary>
+    /// <param name="hit">the hit gameobject to check</param>
     private void HandleHit(GameObject hit)
     {
         if (owner != null && (hit.transform == owner.transform || hit.transform.IsChildOf(owner.transform)))
@@ -92,11 +112,19 @@ public class Projectiles : MonoBehaviour
 
     }
 
+    /// <summary>
+    /// calls handleHit when we hit a trigger
+    /// </summary>
+    /// <param name="collision">the hit collider</param>
     private void OnTriggerEnter2D(Collider2D collision)
     {
         HandleHit(collision.gameObject);
     }
 
+    /// <summary>
+    /// calls handleHit when we hit a solid collider
+    /// </summary>
+    /// <param name="collision">the hit collider</param>
     private void OnCollisionEnter2D(Collision2D collision)
     {
         HandleHit(collision.gameObject);

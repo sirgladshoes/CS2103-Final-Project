@@ -21,7 +21,11 @@ public abstract class Enemy : MonoBehaviour
 
     protected Rigidbody2D rbody;
     protected Vector2 direction;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    
+    /// <summary>
+    /// sets up statemachine and assigns components
+    /// states: idle, move, telegraph, attack
+    /// </summary>
     protected virtual void Start()
     {
         damageComp = GetComponent<DamageComponent>();
@@ -43,6 +47,10 @@ public abstract class Enemy : MonoBehaviour
         sm.setState("idle");
     }
 
+    /// <summary>
+    /// resets StateTimer and sets sprite for each state
+    /// </summary>
+    /// <param name="nextState">the name of the state transitioned out of </param>
     protected virtual void onStateTransition(String nextState)
     {
         stateTimer = 0;

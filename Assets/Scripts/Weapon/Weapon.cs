@@ -14,11 +14,17 @@ public class Weapon : MonoBehaviour
     private List<GameObject> bulletPool = new List<GameObject>();
     [SerializeField] private int poolSize = 100;
 
+    /// <summary>
+    /// initializes the projectile pool on startup
+    /// </summary>
     private void Start()
     {
         startPool();
     }
 
+    /// <summary>
+    /// creates the object pool for the weapon's projectiles
+    /// </summary>
     private void startPool()
     {
         if (weapon == null || weapon.projectile == null)
@@ -32,6 +38,12 @@ public class Weapon : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// assigns components for use as a player weapon
+    /// </summary>
+    /// <param name="firePointTransform">the spawn point for projectiles</param>
+    /// <param name="player">the player controller</param>
+    /// <param name="playerRb">the rigidbody of the player</param>
     public void Initialize(Transform firePointTransform, PlayerController player, Rigidbody2D playerRb)
     {
         firePoint = firePointTransform;
@@ -39,12 +51,21 @@ public class Weapon : MonoBehaviour
         this.playerRb = playerRb;
     }
 
+    /// <summary>
+    /// assigns components for use as a generic weapon
+    /// </summary>
+    /// <param name="firePointTransform">the spawn point for projectiles</param>
+    /// <param name="rb">the rigidbody of the owner</param>
     public void Initialize(Transform firePointTransform, Rigidbody2D rb)
     {
         firePoint = firePointTransform;
         playerRb = rb;
     }
 
+    /// <summary>
+    /// assigns weapon data from a WeaponMaker object
+    /// </summary>
+    /// <param name="newWeapon">the WeaponMaker to take data from</param>
     public void SetData(WeaponMaker newWeapon)
     {
 
@@ -71,6 +92,11 @@ public class Weapon : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// attempt to fire a projectile
+    /// </summary>
+    /// <param name="aimDirection">the direction to fire in</param>
+    /// <returns>whether or not the attempt was succesful</returns>
     public bool TryFire(Vector2 aimDirection)
     {
         if (weapon == null || firePoint == null || weapon.projectile == null || Time.time < cooldown)
@@ -82,6 +108,10 @@ public class Weapon : MonoBehaviour
         return true;
     }
 
+    /// <summary>
+    /// fires the weapon and spawns projectiles
+    /// </summary>
+    /// <param name="aimDirection">the direction to fire the weapon in</param>
     protected void FireWeapon(Vector2 aimDirection)
     {
         for (int i = 0; i < weapon.pellets; i++)
@@ -104,6 +134,10 @@ public class Weapon : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// gets an inactive bullet from the object pool or a new one if none exists
+    /// </summary>
+    /// <returns>an inactive bullet</returns>
     private GameObject GetBullet()
     {
         using IEnumerator<GameObject> enumerator = bulletPool.GetEnumerator();
@@ -120,9 +154,15 @@ public class Weapon : MonoBehaviour
         return newBullet;
     }
 
+    /// <summary>
+    /// applies recoil to the player controller
+    /// </summary>
+    /// <param name="aimDirection">the direction the weapon is aiming</param>
     protected void ApplyRecoil(Vector2 aimDirection)
     {
         if (player != null)
+        {
             player.ApplyImpulse(-aimDirection.normalized * weapon.force);
+        }
     }
 }
