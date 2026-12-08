@@ -9,6 +9,7 @@ public class EndlessLevelGenerator : MonoBehaviour
     [SerializeField] private GameObject smallPlatform;
     [SerializeField] private GameObject obstaclePrefab;
     [SerializeField] private WeaponMaker[] weaponUnlocks;
+    [SerializeField] private List<WeaponMaker> weaponUnlockQueue;
 
     [Header("World & Pacing")]
     [SerializeField] private float areaHeight = 12f;
@@ -81,6 +82,11 @@ public class EndlessLevelGenerator : MonoBehaviour
         weaponController = GetComponentInChildren<WeaponController>();
         cam = Camera.main;
         gameBorder = GameObject.Find("Game Borders").GetComponent<Collider2D>();
+
+        foreach(WeaponMaker weapon in weaponUnlocks)
+        {
+            weaponUnlockQueue.Add(weapon);
+        }
 
         playerColliderWidth = player.GetComponent<Collider2D>().bounds.size.x;
         worldHalfWidth = gameBorder.bounds.extents.x;
@@ -398,7 +404,7 @@ public class EndlessLevelGenerator : MonoBehaviour
         if (weaponPickupSpawned || unlockedWeaponCount >= weaponUnlocks.Length || platform.transform.position.y < nextWeaponY)
             return;
 
-        spawnedObjects.Add(WeaponPickup.Create(this, unlockedWeaponCount, weaponUnlocks[unlockedWeaponCount], platform));
+        spawnedObjects.Add(WeaponPickup.Create(this, unlockedWeaponCount, weaponUnlockQueue[0], platform));
         weaponPickupSpawned = true;
     }
 
@@ -467,6 +473,7 @@ public class EndlessLevelGenerator : MonoBehaviour
             return;
 
         weaponController.UnlockWeapon(weapon);
+        weaponUnlockQueue.RemoveAt(0);
         unlockedWeaponCount++;
         weaponPickupSpawned = false;
         nextWeaponY = (unlockedWeaponCount + 1) * halfAreaHeight;
