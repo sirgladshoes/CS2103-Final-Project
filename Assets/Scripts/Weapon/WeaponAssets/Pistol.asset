@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 05cb22c1bb23f574fbcbcd084ecc8602, type: 3}
   m_Name: Pistol
   m_EditorClassIdentifier: Assembly-CSharp::WeaponMaker
-  weaponName: 
+  weaponName: Pistol
   sprite: {fileID: 1098179606456428539, guid: a21f2629c2a0d71498c098dcc909f720, type: 3}
   fireRate: 0.3
   force: 7

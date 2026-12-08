@@ -74,22 +74,20 @@ public class Projectiles : MonoBehaviour
     private void HandleHit(GameObject hit)
     {
         if (owner != null && (hit.transform == owner.transform || hit.transform.IsChildOf(owner.transform)))
+        {
             return;
+        }
 
         if (hit.tag == tag)
-            return;
-
-        PlayerController player = hit.GetComponentInParent<PlayerController>();
-        if (player != null)
         {
-            player.ResetToBottom();
-            Deactivate();
             return;
         }
 
         DamageComponent damageComp = hit.GetComponentInParent<DamageComponent>();
         if (damageComp != null)
+        {
             damageComp.takeDamage(damage);
+        }
         Deactivate();
 
     }

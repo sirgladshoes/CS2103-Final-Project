@@ -86,7 +86,7 @@ public class CloudManager : MonoBehaviour
         }
     }
 
-    void spawnRandomCloud(Cloud cloud)
+    private void spawnRandomCloud(Cloud cloud)
     {
         Vector2 cameraSize = calculateCameraSize();
 

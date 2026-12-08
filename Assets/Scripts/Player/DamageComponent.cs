@@ -26,6 +26,11 @@ public class DamageComponent : MonoBehaviour
         health = maxHealth;
     }
 
+    public float getCurrentHealth()
+    {
+        return health;
+    }
+
     public void takeDamage(float damage)
     {
         health -= damage;
