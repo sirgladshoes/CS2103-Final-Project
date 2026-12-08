@@ -76,23 +76,15 @@ public class Projectiles : MonoBehaviour
         if (owner != null && (hit.transform == owner.transform || hit.transform.IsChildOf(owner.transform)))
             return;
 
-        if (hit.name == "Game Borders")
+        if (hit.tag == tag)
             return;
 
-        PlayerController playerController = hit.GetComponentInParent<PlayerController>();
-        if (playerController != null)
-        {
-            if (owner == null || owner.GetComponentInParent<PlayerController>() == null)
-                playerController.ResetToBottom();
-            Deactivate();
-            return;
-        }
 
         DamageComponent damageComp = hit.GetComponentInParent<DamageComponent>();
         if (damageComp != null)
             damageComp.takeDamage(damage);
-
         Deactivate();
+
     }
 
     private void OnTriggerEnter2D(Collider2D collision)

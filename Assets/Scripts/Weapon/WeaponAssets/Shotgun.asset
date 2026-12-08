@@ -15,9 +15,9 @@ MonoBehaviour:
   weaponName: Shotgun
   sprite: {fileID: -8292445918658584504, guid: 97cf1120534fb8345a8eeae0c883e606, type: 3}
   fireRate: 0.65
-  force: 7.5
+  force: 9
   automatic: 0
   projectile: {fileID: 6064983488804502, guid: 8cde0838ea75be54e9adc504890ffadf, type: 3}
-  projectileSpeed: 18
+  projectileSpeed: 1
   pellets: 5
   spread: 12

@@ -249,6 +249,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1523386823293489854, guid: 5b56e2a7da60c6d4db63f40db7b8bf2d, type: 3}
+      propertyPath: weapon
+      value: 
+      objectReference: {fileID: 11400000, guid: d90c21f0b45e4cb49d05643a6af14ef1, type: 2}
+    - target: {fileID: 4409333987187797169, guid: 5b56e2a7da60c6d4db63f40db7b8bf2d, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -8292445918658584504, guid: 97cf1120534fb8345a8eeae0c883e606, type: 3}
     - target: {fileID: 5735174616886044247, guid: 5b56e2a7da60c6d4db63f40db7b8bf2d, type: 3}
       propertyPath: m_Name
       value: Player
