@@ -55,6 +55,7 @@ public class PlayerController : MonoBehaviour
         useTriggers = true
     };
     private Vector2 bottomPosition;
+    private Vector2 checkpointPosition;
     private float lastDeathTime = float.NegativeInfinity;
     private bool isGrounded;
     private bool isHittingCeiling;
@@ -68,6 +69,7 @@ public class PlayerController : MonoBehaviour
         playerCollider = GetComponent<Collider2D>();
         moveAction = InputSystem.actions.FindAction("Move");
         bottomPosition = transform.position;
+        checkpointPosition = bottomPosition;
         FindGameBorder();
     }
 
@@ -105,10 +107,10 @@ public class PlayerController : MonoBehaviour
 
         Vector2 position = rbody.position;
 
-        if (position.y < -0.73f)
+        if (position.y < checkpointPosition.y - 1.75f)
         {
-            position.y = -0.7f;
-            externalVelocity.y = Mathf.Max(externalVelocity.y, 0.0f);
+            ResetToBottom();
+            return;
         }
 
         if (position.y >= heightLimit)
@@ -149,16 +151,24 @@ public class PlayerController : MonoBehaviour
         heightLimit = limit;
     }
 
+    public void SetCheckpoint(Vector2 position)
+    {
+        checkpointPosition = position;
+    }
+
     public void ResetToBottom()
     {
+        if (Time.time - lastDeathTime < 0.25f)
+            return;
+
         damageComp.resetHealth();
         lastDeathTime = Time.time;
         externalVelocity = Vector2.zero;
         horizontalInput = 0f;
         heightLimit = float.PositiveInfinity;
-        rbody.position = bottomPosition;
+        rbody.position = checkpointPosition;
         rbody.linearVelocity = Vector2.zero;
-        transform.position = bottomPosition;
+        transform.position = checkpointPosition;
 
         EndlessLevelGenerator generator = GetComponent<EndlessLevelGenerator>();
         if (generator != null)

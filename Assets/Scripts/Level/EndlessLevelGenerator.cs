@@ -43,10 +43,13 @@ public class EndlessLevelGenerator : MonoBehaviour
     };
 
     private readonly List<GameObject> spawnedObjects = new List<GameObject>();
+    private readonly List<float> recentPlatformXs = new List<float>();
 
     private PlayerController player;
     private WeaponController weaponController;
+    private RunHud hud;
     private GameObject platformSource;
+    private GameObject checkpointPlatform;
     private Camera cam;
     private Collider2D gameBorder;
 
@@ -65,6 +68,10 @@ public class EndlessLevelGenerator : MonoBehaviour
     private int activeArea = -1;
     private GameObject activeBoss;
     private GameObject bossGate;
+    private float nextWeaponY;
+    private float nextCheckpointY;
+    private bool weaponPickupSpawned;
+    private bool checkpointPickupSpawned;
 
     private void Start()
     {
@@ -75,6 +82,11 @@ public class EndlessLevelGenerator : MonoBehaviour
 
         playerColliderWidth = player.GetComponent<Collider2D>().bounds.size.x;
         worldHalfWidth = gameBorder.bounds.extents.x;
+        hud = gameObject.AddComponent<RunHud>();
+        hud.Initialize();
+        currentBossArea = GetAreaIndex(player.transform.position.y);
+        nextWeaponY = Mathf.Max(halfAreaHeight, player.transform.position.y + startPlatformSpacing);
+        nextCheckpointY = Mathf.Max(areaHeight, (currentBossArea + 1) * areaHeight);
         InitializePlatformSource();
     }
 
@@ -83,10 +95,13 @@ public class EndlessLevelGenerator : MonoBehaviour
         worldHalfWidth = gameBorder.bounds.extents.x;
 
         RefreshArea();
-        RefreshWeaponUnlocks();
         RefreshBoss();
         BuildPlatforms();
-        PruneBelowCutoff(player.transform.position.y - cam.orthographicSize * 3f);
+        float cutoffY = player.transform.position.y - cam.orthographicSize * 3f;
+        if (checkpointPlatform != null)
+            cutoffY = Mathf.Max(cutoffY, checkpointPlatform.transform.position.y - cam.orthographicSize);
+        PruneBelowCutoff(cutoffY);
+        hud.UpdateScore(player.transform.position.y);
     }
 
     public void ResetRun()
@@ -94,21 +109,30 @@ public class EndlessLevelGenerator : MonoBehaviour
         ClearSpawnedObjects();
         ClearBoss();
 
-        currentBossArea = 0;
-        unlockedWeaponCount = 0;
+        currentBossArea = GetAreaIndex(player.transform.position.y);
         platformCounter = 0;
         activeArea = -1;
-
-        weaponController.ResetUnlocks();
+        recentPlatformXs.Clear();
+        weaponPickupSpawned = false;
+        checkpointPickupSpawned = false;
+        nextWeaponY = Mathf.Max((unlockedWeaponCount + 1) * halfAreaHeight, player.transform.position.y + startPlatformSpacing);
+        nextCheckpointY = Mathf.Max((currentBossArea + 1) * areaHeight, areaHeight);
         InitializePlatformSource();
+        PlaceWeaponPickup();
+        PlaceCheckpointPickup();
     }
 
     private void ClearSpawnedObjects()
     {
         foreach (GameObject obj in spawnedObjects)
-            Destroy(obj);
+        {
+            if (obj != null && obj != checkpointPlatform)
+                Destroy(obj);
+        }
 
         spawnedObjects.Clear();
+        if (checkpointPlatform != null)
+            spawnedObjects.Add(checkpointPlatform);
     }
 
     private void ClearBoss()
@@ -129,7 +153,7 @@ public class EndlessLevelGenerator : MonoBehaviour
         baseGroundOffset = sourceBox.offset;
 
         nextPlatformY = Mathf.Max(highestTop + startPlatformSpacing, player.transform.position.y + startPlatformSpacing);
-        nextEnemyY = Mathf.Max(4f, nextPlatformY + 1.5f);
+        nextEnemyY = Mathf.Max(player.transform.position.y + 1.5f, nextPlatformY + 1.5f);
     }
 
     private GameObject FindHighestGroundObject(out float highestTop)
@@ -162,20 +186,6 @@ public class EndlessLevelGenerator : MonoBehaviour
         activeArea = areaIdx;
         cam.backgroundColor = areaColors[areaIdx % areaColors.Length];
         platformSource.GetComponent<SpriteRenderer>().color = platformColors[areaIdx % platformColors.Length];
-    }
-
-    private void RefreshWeaponUnlocks()
-    {
-        int targetCount = Mathf.Min(
-            weaponUnlocks.Length,
-            Mathf.Max(0, Mathf.FloorToInt(player.transform.position.y / halfAreaHeight))
-        );
-
-        while (unlockedWeaponCount < targetCount)
-        {
-            weaponController.UnlockWeapon(weaponUnlocks[unlockedWeaponCount]);
-            unlockedWeaponCount++;
-        }
     }
 
     private void RefreshBoss()
@@ -230,9 +240,11 @@ public class EndlessLevelGenerator : MonoBehaviour
             float width = GetSmallPlatformWidth(tier);
             float xPos = GetSmallPlatformX(width);
 
-            CreatePlatform(xPos, nextPlatformY, width, areaIdx);
+            GameObject platform = CreatePlatform(xPos, nextPlatformY, width, areaIdx);
             platformCounter++;
 
+            PlaceWeaponPickup(platform);
+            PlaceCheckpointPickup(platform);
             TrySpawnHazard(xPos, nextPlatformY, gap, areaIdx);
 
             nextPlatformY += gap;
@@ -260,7 +272,10 @@ public class EndlessLevelGenerator : MonoBehaviour
 
     private float GetPlatformGap(int tier)
     {
-        return startPlatformSpacing + tier * platformSpacingIncrease;
+        return Mathf.Min(
+            startPlatformSpacing + tier * platformSpacingIncrease + unlockedWeaponCount * platformSpacingIncrease,
+            1.6f
+        );
     }
 
     private float GetMinPlatformWidth()
@@ -279,7 +294,28 @@ public class EndlessLevelGenerator : MonoBehaviour
     {
         float maxX = Mathf.Max(0f, worldHalfWidth - platformWidth * 0.5f);
         float xLimit = Mathf.Min(maxX, worldHalfWidth * smallPlatformHorizontalFactor);
-        return Random.Range(-xLimit, xLimit);
+        float bestX = Random.Range(-xLimit, xLimit);
+        float bestDistance = -1f;
+
+        for (int i = 0; i < 10; i++)
+        {
+            float candidate = Random.Range(-xLimit, xLimit);
+            float nearestDistance = float.PositiveInfinity;
+            foreach (float previousX in recentPlatformXs)
+                nearestDistance = Mathf.Min(nearestDistance, Mathf.Abs(candidate - previousX));
+
+            if (nearestDistance > bestDistance)
+            {
+                bestDistance = nearestDistance;
+                bestX = candidate;
+            }
+        }
+
+        recentPlatformXs.Add(bestX);
+        if (recentPlatformXs.Count > 4)
+            recentPlatformXs.RemoveAt(0);
+
+        return bestX;
     }
 
     private void TrySpawnHazard(float platformX, float platformY, float gap, int areaIdx)
@@ -329,18 +365,180 @@ public class EndlessLevelGenerator : MonoBehaviour
         spawnedObjects.Add(obs);
     }
 
+    private void PlaceWeaponPickup()
+    {
+        if (weaponPickupSpawned || unlockedWeaponCount >= weaponUnlocks.Length)
+            return;
+
+        float targetY = Mathf.Max(nextWeaponY, player.transform.position.y + startPlatformSpacing);
+        GameObject platform = FindPlatformAtOrAbove(targetY);
+        if (platform != null)
+            PlaceWeaponPickup(platform);
+    }
+
+    private void PlaceWeaponPickup(GameObject platform)
+    {
+        if (weaponPickupSpawned || unlockedWeaponCount >= weaponUnlocks.Length || platform.transform.position.y < nextWeaponY)
+            return;
+
+        spawnedObjects.Add(WeaponPickup.Create(this, unlockedWeaponCount, weaponUnlocks[unlockedWeaponCount], platform));
+        weaponPickupSpawned = true;
+    }
+
+    private void PlaceCheckpointPickup()
+    {
+        if (checkpointPickupSpawned)
+            return;
+
+        float targetY = Mathf.Max(nextCheckpointY, player.transform.position.y + startPlatformSpacing);
+        GameObject platform = FindPlatformAtOrAbove(targetY);
+        if (platform != null)
+            PlaceCheckpointPickup(platform);
+    }
+
+    private void PlaceCheckpointPickup(GameObject platform)
+    {
+        if (checkpointPickupSpawned || platform.transform.position.y < nextCheckpointY)
+            return;
+
+        CreateCheckpointPickup(platform);
+        checkpointPickupSpawned = true;
+    }
+
+    private GameObject FindPlatformAtOrAbove(float targetY)
+    {
+        GameObject closestPlatform = null;
+        float closestY = float.PositiveInfinity;
+
+        foreach (GameObject obj in spawnedObjects)
+        {
+            if (obj == null || obj.name != "Generated Platform")
+                continue;
+
+            float y = obj.transform.position.y;
+            if (y >= targetY && y < closestY)
+            {
+                closestPlatform = obj;
+                closestY = y;
+            }
+        }
+
+        return closestPlatform;
+    }
+
+    private void CreateCheckpointPickup(GameObject platform)
+    {
+        GameObject pickup = new GameObject("Checkpoint Marker");
+        pickup.transform.position = platform.transform.position + Vector3.up * 0.4f;
+        SpriteRenderer renderer = pickup.AddComponent<SpriteRenderer>();
+        renderer.sprite = platformSource.GetComponent<SpriteRenderer>().sprite;
+        renderer.color = new Color(0.35f, 1f, 0.8f);
+        renderer.sortingOrder = 3;
+        pickup.transform.localScale = Vector3.one * 0.55f;
+        CircleCollider2D collider = pickup.AddComponent<CircleCollider2D>();
+        collider.isTrigger = true;
+        collider.radius = 0.12f;
+        ProgressionPickup progressionPickup = pickup.AddComponent<ProgressionPickup>();
+        progressionPickup.Initialize(this, platform);
+        pickup.transform.SetParent(platform.transform, true);
+        spawnedObjects.Add(pickup);
+    }
+
+    public void CollectWeapon(int weaponIndex, WeaponMaker weapon)
+    {
+        if (weaponIndex != unlockedWeaponCount)
+            return;
+
+        weaponController.UnlockWeapon(weapon);
+        unlockedWeaponCount++;
+        weaponPickupSpawned = false;
+        nextWeaponY = (unlockedWeaponCount + 1) * halfAreaHeight;
+        RebuildFuturePlatforms();
+        hud.ShowPopup($"{weapon.weaponName} UNLOCKED");
+        PlaceWeaponPickup();
+        PlaceCheckpointPickup();
+    }
+
+    public void ReachCheckpoint(GameObject platform)
+    {
+        if (checkpointPlatform != null && checkpointPlatform != platform)
+        {
+            spawnedObjects.Remove(checkpointPlatform);
+            Destroy(checkpointPlatform);
+        }
+
+        checkpointPlatform = platform;
+        Vector3 scale = platform.transform.localScale;
+        scale.x = Mathf.Max(scale.x, 1.2f / baseGroundWidth);
+        platform.transform.localScale = scale;
+
+        player.SetCheckpoint(platform.transform.position + Vector3.up * 0.18f);
+        checkpointPickupSpawned = false;
+        nextCheckpointY = platform.transform.position.y + areaHeight;
+        hud.ShowPopup("CHECKPOINT");
+        PlaceCheckpointPickup();
+    }
+
+    private void RebuildFuturePlatforms()
+    {
+        float playerY = player.transform.position.y;
+        float previousY = playerY;
+        float closestBelow = float.NegativeInfinity;
+        List<GameObject> futurePlatforms = new List<GameObject>();
+
+        foreach (GameObject obj in spawnedObjects)
+        {
+            if (obj == null || obj.name != "Generated Platform")
+                continue;
+
+            float y = obj.transform.position.y;
+            if (y <= playerY && y > closestBelow)
+                closestBelow = y;
+            else if (y > playerY)
+                futurePlatforms.Add(obj);
+        }
+
+        if (closestBelow > float.NegativeInfinity)
+            previousY = closestBelow;
+
+        futurePlatforms.Sort((left, right) => left.transform.position.y.CompareTo(right.transform.position.y));
+        foreach (GameObject platform in futurePlatforms)
+        {
+            previousY += GetPlatformGap(GetDifficultyTier(previousY));
+            Vector3 position = platform.transform.position;
+            position.y = previousY;
+            platform.transform.position = position;
+        }
+
+        nextPlatformY = Mathf.Max(nextPlatformY, previousY + GetPlatformGap(GetDifficultyTier(previousY)));
+    }
+
     private void PruneBelowCutoff(float cutoffY)
     {
         for (int i = spawnedObjects.Count - 1; i >= 0; i--)
         {
             GameObject obj = spawnedObjects[i];
+            if (obj == checkpointPlatform)
+                continue;
+
             if (obj == null || obj.transform.position.y < cutoffY)
             {
+                if (obj != null && obj.TryGetComponent(out ProgressionPickup checkpointPickup))
+                {
+                    checkpointPickupSpawned = false;
+                }
+                else if (obj != null && obj.TryGetComponent(out WeaponPickup weaponPickup) &&
+                    weaponPickup.WeaponIndex == unlockedWeaponCount)
+                    weaponPickupSpawned = false;
+
                 if (obj != null)
                     Destroy(obj);
 
                 spawnedObjects.RemoveAt(i);
             }
         }
+
+        PlaceWeaponPickup();
+        PlaceCheckpointPickup();
     }
 }

@@ -47,8 +47,6 @@ public class Weapon : MonoBehaviour
 
     public void SetData(WeaponMaker newWeapon)
     {
-        if (newWeapon == null)
-            return;
 
         weapon = newWeapon;
         cooldown = 0f;
@@ -56,6 +54,21 @@ public class Weapon : MonoBehaviour
         SpriteRenderer renderer = GetComponent<SpriteRenderer>();
         if (renderer != null && newWeapon.sprite != null)
             renderer.sprite = newWeapon.sprite;
+        
+        for (int i = 0; i < bulletPool.Count; i++)
+        {
+            if (bulletPool[i] != null)
+                Destroy(bulletPool[i]);
+        }
+
+        bulletPool.Clear();
+        
+        for (int i = 0; i < poolSize; i++)
+        {
+            GameObject projectile = Instantiate(weapon.projectile);
+            projectile.SetActive(false);
+            bulletPool.Add(projectile);
+        }
     }
 
     public bool TryFire(Vector2 aimDirection)

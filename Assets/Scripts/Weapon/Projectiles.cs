@@ -79,6 +79,13 @@ public class Projectiles : MonoBehaviour
         if (hit.tag == tag)
             return;
 
+        PlayerController player = hit.GetComponentInParent<PlayerController>();
+        if (player != null)
+        {
+            player.ResetToBottom();
+            Deactivate();
+            return;
+        }
 
         DamageComponent damageComp = hit.GetComponentInParent<DamageComponent>();
         if (damageComp != null)
