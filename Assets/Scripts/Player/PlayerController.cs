@@ -75,6 +75,9 @@ public class PlayerController : MonoBehaviour
         FindGameBorder();
     }
 
+    /// <summary>
+    /// reads input and flips player sprite
+    /// </summary>
     private void Update()
     {
         if (moveAction == null)
@@ -88,6 +91,9 @@ public class PlayerController : MonoBehaviour
             spriteRenderer.flipX = false;
     }
 
+    /// <summary>
+    /// calls player physics functions and handles screen wraping
+    /// </summary>
     private void FixedUpdate()
     {
         if (rbody == null)
@@ -138,16 +144,28 @@ public class PlayerController : MonoBehaviour
         );
     }
 
+    /// <summary>
+    /// applies a physics impulse to the player
+    /// </summary>
+    /// <param name="force">the force to add to the player</param>
     public void ApplyImpulse(Vector2 force)
     {
         externalVelocity += force;
     }
 
+    /// <summary>
+    /// sets checkpoint position
+    /// </summary>
+    /// <param name="position">the new checkpoint position</param>
     public void SetCheckpoint(Vector2 position)
     {
         checkpointPosition = position;
     }
 
+    /// <summary>
+    /// player death
+    /// resets the level generator and resets player to last checkpoint
+    /// </summary>
     public void ResetToBottom()
     {
         if (Time.time - lastDeathTime < 0.25f)
@@ -171,6 +189,9 @@ public class PlayerController : MonoBehaviour
     }
 
 
+    /// <summary>
+    /// searches scene for the game border and sets ignore collision
+    /// </summary>
     private void FindGameBorder()
     {
         GameObject border = GameObject.Find("Game Borders");
