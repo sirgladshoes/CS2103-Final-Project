@@ -60,6 +60,9 @@ public class PlayerController : MonoBehaviour
     private bool isGrounded;
     private bool isHittingCeiling;
 
+    /// <summary>
+    /// assigns components and finds game border
+    /// </summary>
     private void Awake()
     {
         damageComp = GetComponent<DamageComponent>();

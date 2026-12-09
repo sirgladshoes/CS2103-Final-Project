@@ -17,19 +17,27 @@ public class TransformFollower : MonoBehaviour
 
     [SerializeField] private FollowFlags followFlags = FollowFlags.X | FollowFlags.Y;
 
+    /// <summary>
+    ///sets position to the target transform's position after it updates 
+    /// </summary>
     private void LateUpdate()
     {
         Transform targetTransform = target.Value;
 
         if (targetTransform == null)
+        {
             return;
-
+        }
         Vector3 position = transform.position;
         
         if (followFlags.HasFlag(FollowFlags.X))
+        {
             position.x = PixelSizeUtils.RoundToPixelSize(targetTransform.position.x);
+        }
         if(followFlags.HasFlag(FollowFlags.Y))
+        {
             position.y = PixelSizeUtils.RoundToPixelSize(targetTransform.position.y);
+        }
 
         transform.position = position;
     }

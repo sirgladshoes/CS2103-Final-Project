@@ -19,6 +19,10 @@ public class WeaponController : MonoBehaviour
     private HashSet<WeaponMaker> unlockedWeapons = new HashSet<WeaponMaker>();
     private WeaponMaker startingWeapon;
 
+    /// <summary>
+    /// setup inputs and assign starting weapon
+    /// </summary>
+
     private void Awake()
     {
         fireAction = InputSystem.actions.FindAction("Attack");
@@ -32,18 +36,27 @@ public class WeaponController : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// enables the fireaction
+    /// </summary>
     private void OnEnable()
     {
         if (fireAction != null)
             fireAction.Enable();
     }
 
+    /// <summary>
+    /// disables the fireaction
+    /// </summary>
     private void OnDisable()
     {
         if (fireAction != null)
             fireAction.Disable();
     }
 
+    /// <summary>
+    /// 
+    /// </summary>
     private void Start()
     {
         if (playerTransform == null)
@@ -54,12 +67,18 @@ public class WeaponController : MonoBehaviour
             weapon.Initialize(firePoint, player, rb);
     }
 
+    /// <summary>
+    /// aims weapon and processes input each frame
+    /// </summary>
     private void Update()
     {
         HandleAiming();
         HandleInput();
     }
 
+    /// <summary>
+    /// rotate the weapon towards the mouse
+    /// </summary>
     private void HandleAiming()
     {
         if (aimRelativeAction != null && aimRelativeAction.activeControl != null)
@@ -102,6 +121,9 @@ public class WeaponController : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// shoots weapon if the button for it is pressed
+    /// </summary>
     private void HandleInput()
     {
         if (weapon == null || weapon.Data == null || fireAction == null)
@@ -112,6 +134,11 @@ public class WeaponController : MonoBehaviour
             weapon.TryFire(aimDirection);
     }
 
+    /// <summary>
+    /// sets weapon data to the given weapon data
+    /// </summary>
+    /// <param name="newWeapon">the weapon data to switch to</param>
+
     public void UnlockWeapon(WeaponMaker newWeapon)
     {
         if (weapon == null || newWeapon == null || !unlockedWeapons.Add(newWeapon))
@@ -120,6 +147,9 @@ public class WeaponController : MonoBehaviour
         weapon.SetData(newWeapon);
     }
 
+    /// <summary>
+    /// clears unlocked weapons and switches to starting weapon
+    /// </summary>
     public void ResetUnlocks()
     {
         unlockedWeapons.Clear();
@@ -130,6 +160,10 @@ public class WeaponController : MonoBehaviour
         weapon.SetData(startingWeapon);
     }
 
+    /// <summary>
+    /// switches to a new weapon and initializes it
+    /// </summary>
+    /// <param name="newWeapon"></param>
     public void Equip(Weapon newWeapon)
     {
         weapon = newWeapon;

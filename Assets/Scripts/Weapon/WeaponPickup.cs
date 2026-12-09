@@ -8,6 +8,14 @@ public class WeaponPickup : MonoBehaviour
 
     public int WeaponIndex => weaponIndex;
 
+    /// <summary>
+    /// creates a weapon pickup
+    /// </summary>
+    /// <param name="levelGenerator">the active level generator</param>
+    /// <param name="index">the index of the weapon this pickup represents</param>
+    /// <param name="weaponData">the weapondata for the wepon this pickup represents</param>
+    /// <param name="platform">the platform this pickup spawns on</param>
+    /// <returns></returns>
     public static GameObject Create(EndlessLevelGenerator levelGenerator, int index, WeaponMaker weaponData, GameObject platform)
     {
         GameObject pickup = new GameObject($"{weaponData.weaponName} Marker");
@@ -29,6 +37,12 @@ public class WeaponPickup : MonoBehaviour
         return pickup;
     }
 
+    /// <summary>
+    /// assigns variables
+    /// </summary>
+    /// <param name="levelGenerator">the active level generator</param>
+    /// <param name="index">the index of the weapon</param>
+    /// <param name="weaponData">the data of the weapon</param>
     private void Initialize(EndlessLevelGenerator levelGenerator, int index, WeaponMaker weaponData)
     {
         generator = levelGenerator;
@@ -36,11 +50,16 @@ public class WeaponPickup : MonoBehaviour
         weapon = weaponData;
     }
 
+    /// <summary>
+    /// collect this weapon when the player collides with it
+    /// </summary>
+    /// <param name="collision">the collision to check</param>
     private void OnTriggerEnter2D(Collider2D collision)
     {
         PlayerController player = collision.GetComponentInParent<PlayerController>();
-        if (player == null)
+        if (player == null){
             return;
+        }
 
         generator.CollectWeapon(weaponIndex, weapon);
         Destroy(gameObject);
