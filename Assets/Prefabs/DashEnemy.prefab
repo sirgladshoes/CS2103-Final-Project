@@ -115,14 +115,14 @@ MonoBehaviour:
   idleSprite: {fileID: -7368359487935296947, guid: 5612363047da49b41ba4791a771be201, type: 3}
   telegraphSprite: {fileID: 7012799285740308331, guid: 5612363047da49b41ba4791a771be201, type: 3}
   attackSprite: {fileID: -6483572973262345589, guid: 5612363047da49b41ba4791a771be201, type: 3}
-  moveSpeed: 1
+  moveSpeed: 0.5
   stateTimer: 0
   attackCooldown: 1
   telegraphDuration: 0.5
   attackDuration: 0.2
   agroDistance: 2
   attackDistance: 1.5
-  dashSpeed: 2
+  dashSpeed: 3
 --- !u!114 &4883715204900394367
 MonoBehaviour:
   m_ObjectHideFlags: 0

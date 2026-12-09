@@ -18,6 +18,6 @@ MonoBehaviour:
   force: 9
   automatic: 0
   projectile: {fileID: 6064983488804502, guid: 8cde0838ea75be54e9adc504890ffadf, type: 3}
-  projectileSpeed: 1
-  pellets: 5
-  spread: 12
+  projectileSpeed: 1.5
+  pellets: 4
+  spread: 18

@@ -15,7 +15,7 @@ MonoBehaviour:
   weaponName: WaterGun
   sprite: {fileID: -2264429865027518004, guid: ca8571f899e4fdd4bb6a307849762d17, type: 3}
   fireRate: 0.09
-  force: 8
+  force: 2
   automatic: 1
   projectile: {fileID: 6064983488804502, guid: 6976c5e5901aed44e99a7d02fc9abf31, type: 3}
   projectileSpeed: 18

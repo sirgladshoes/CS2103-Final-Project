@@ -180,5 +180,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e6f4c3bac8394aca8d136740b2d46f43, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Projectiles
-  damage: 1
+  damage: 0.5
   lifetime: 3

@@ -27,7 +27,7 @@ public class EndlessLevelGenerator : MonoBehaviour
 
     [Header("Bosses")]
     [SerializeField] private float bossSpawnLead = 2.4f;
-    [SerializeField] private float bossHeight = 60f;
+    [SerializeField] private float bossHealth = 60f;
 
     private readonly Color[] areaColors =
     {
@@ -224,7 +224,7 @@ public class EndlessLevelGenerator : MonoBehaviour
         activeBoss = Instantiate(enemyPrefab, new Vector3(0f, gateY - 0.72f, 0f), Quaternion.identity);
         activeBoss.name = $"Area {areaIdx} Boss";
         activeBoss.transform.localScale *= 2.25f;
-        activeBoss.GetComponent<DamageComponent>().SetMaxHealth(bossHeight);
+        activeBoss.GetComponent<DamageComponent>().SetMaxHealth(bossHealth);
 
         bossGate = CreatePlatform(0f, gateY, worldHalfWidth * 2.15f, areaIdx, trackObject: false);
         bossGate.name = $"Area {areaIdx} Checkpoint Gate";
