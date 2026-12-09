@@ -36,13 +36,13 @@ public class RunHud : MonoBehaviour
         Image panel = panelObject.AddComponent<Image>();
         panel.color = new Color(0.035f, 0.055f, 0.13f, 0.88f);
 
-        scoreText = CreateText(panelObject.transform, "Score", 34, new Vector2(0f, -18f), new Vector2(340f, 48f));
+        scoreText = CreateText(panelObject.transform, "Score", 70, new Vector2(0f, -18f), new Vector2(340f, 48f));
         scoreText.color = new Color(0.35f, 1f, 0.9f);
         scoreTransform = scoreText.rectTransform;
-        heightText = CreateText(panelObject.transform, "Best 0   |   Height 0m", 19, new Vector2(0f, -67f), new Vector2(340f, 32f));
+        heightText = CreateText(panelObject.transform, "Best 0   |   Height 0m", 30, new Vector2(0f, -67f), new Vector2(340f, 32f));
         heightText.color = new Color(0.9f, 0.94f, 1f);
 
-        popupText = CreateText(canvasObject.transform, string.Empty, 42, Vector2.zero, new Vector2(900f, 140f));
+        popupText = CreateText(canvasObject.transform, string.Empty, 90, Vector2.zero, new Vector2(900f, 140f));
         popupText.rectTransform.anchorMin = new Vector2(0.5f, 0.5f);
         popupText.rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
         popupText.rectTransform.pivot = new Vector2(0.5f, 0.5f);
@@ -91,7 +91,7 @@ public class RunHud : MonoBehaviour
         GameObject textObject = new GameObject(value);
         textObject.transform.SetParent(parent, false);
         Text text = textObject.AddComponent<Text>();
-        text.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        text.font = Resources.Load<Font>("m3x6");
         text.fontSize = size;
         text.fontStyle = FontStyle.Bold;
         text.alignment = TextAnchor.MiddleCenter;

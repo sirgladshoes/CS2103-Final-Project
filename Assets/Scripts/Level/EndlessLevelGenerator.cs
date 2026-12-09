@@ -46,7 +46,7 @@ public class EndlessLevelGenerator : MonoBehaviour
 
     private PlayerController player;
     private WeaponController weaponController;
-    private RunHud hud;
+    [SerializeField] private Hud hud;
     private GameObject platformSource;
     private GameObject checkpointPlatform;
     private Camera cam;
@@ -82,8 +82,7 @@ public class EndlessLevelGenerator : MonoBehaviour
 
         playerColliderWidth = player.GetComponent<Collider2D>().bounds.size.x;
         worldHalfWidth = gameBorder.bounds.extents.x;
-        hud = gameObject.AddComponent<RunHud>();
-        hud.Initialize();
+
         nextWeaponY = Mathf.Max(halfAreaHeight, player.transform.position.y + startPlatformSpacing);
         nextCheckpointY = Mathf.Max(areaHeight, (GetAreaIndex(player.transform.position.y) + 1) * areaHeight);
         InitializePlatformSource();
