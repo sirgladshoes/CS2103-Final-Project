@@ -57,4 +57,11 @@ public class DamageComponent : MonoBehaviour
             onDeathEvent?.Invoke();
         }
     }
+
+
+    /// <returns>gives health as a percent of maxHealth</returns>
+    public float getHealthAsPercent()
+    {
+        return health/maxHealth;
+    }
 }

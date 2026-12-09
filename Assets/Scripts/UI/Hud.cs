@@ -10,10 +10,14 @@ public class Hud : MonoBehaviour
     [SerializeField] private TextMeshProUGUI HeightText;
     [SerializeField] private TextMeshProUGUI BestText;
     [SerializeField] private TextMeshProUGUI PopupText;
+    [SerializeField] private Slider Healthbar;
+    [SerializeField] private DamageComponent playerDamageComp;
 
     private float bestHeight;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    /// <summary>
+    /// Initializes best height and sets up hud components on startup
+    /// </summary>
     void Start()
     {
         bestHeight = PlayerPrefs.GetFloat("BestHeight", 0);
@@ -21,7 +25,11 @@ public class Hud : MonoBehaviour
         PopupText.text = "";
     }
 
-    public void UpdateScore(float height)
+    /// <summary>
+    /// updates the score elements and healthbar
+    /// </summary>
+    /// <param name="height">the current height of the player</param>
+    public void UpdateHud(float height)
     {
         float roundedHeight = Mathf.Max(0f, (float) Math.Round(height, 1));
         HeightText.text = "Height: " + roundedHeight + "m"; 
@@ -32,8 +40,14 @@ public class Hud : MonoBehaviour
             PlayerPrefs.Save();
             BestText.text = "Best: " + bestHeight + "m";
         }
+
+        updateHealthbar();
     }
 
+    /// <summary>
+    /// shows the middle screen popup and starts a timer to hide it
+    /// </summary>
+    /// <param name="text">the text for the popup</param>
     public void ShowPopup(string text)
     {
         PopupText.text = text;
@@ -41,9 +55,20 @@ public class Hud : MonoBehaviour
         StartCoroutine(HidePopup());
     }
 
+    /// <summary>
+    /// hides the popup after 1 second
+    /// </summary>
     private IEnumerator HidePopup()
     {
         yield return new WaitForSeconds(1.0f);
         PopupText.text = "";
+    }
+
+    /// <summary>
+    /// sets the healthbar fill to the players health percent
+    /// </summary>
+    private void updateHealthbar()
+    {
+        Healthbar.value = playerDamageComp.getHealthAsPercent();
     }
 }

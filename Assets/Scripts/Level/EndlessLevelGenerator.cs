@@ -95,7 +95,7 @@ public class EndlessLevelGenerator : MonoBehaviour
         RefreshArea();
         BuildPlatforms();
 
-        hud.UpdateScore(player.transform.position.y);
+        hud.UpdateHud(player.transform.position.y);
     }
 
     public void ResetRun()
