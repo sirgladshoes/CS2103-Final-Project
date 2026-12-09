@@ -25,10 +25,6 @@ public class EndlessLevelGenerator : MonoBehaviour
     [SerializeField] private float smallPlatformScaleStep = 0.3f;
     [SerializeField] private float smallPlatformHorizontalFactor = 0.38f;
 
-    [Header("Bosses")]
-    [SerializeField] private float bossSpawnLead = 2.4f;
-    [SerializeField] private float bossHealth = 60f;
-
     private readonly Color[] areaColors =
     {
         new Color(0.18f, 0.42f, 0.82f),
@@ -64,13 +60,9 @@ public class EndlessLevelGenerator : MonoBehaviour
 
     private float nextPlatformY;
     private float nextEnemyY;
-    private float activeGateY;
     private int platformCounter;
     private int unlockedWeaponCount;
-    private int currentBossArea;
     private int activeArea = -1;
-    private GameObject activeBoss;
-    private GameObject bossGate;
     private float nextWeaponY;
     private float nextCheckpointY;
     private bool weaponPickupSpawned;
@@ -92,9 +84,8 @@ public class EndlessLevelGenerator : MonoBehaviour
         worldHalfWidth = gameBorder.bounds.extents.x;
         hud = gameObject.AddComponent<RunHud>();
         hud.Initialize();
-        currentBossArea = GetAreaIndex(player.transform.position.y);
         nextWeaponY = Mathf.Max(halfAreaHeight, player.transform.position.y + startPlatformSpacing);
-        nextCheckpointY = Mathf.Max(areaHeight, (currentBossArea + 1) * areaHeight);
+        nextCheckpointY = Mathf.Max(areaHeight, (GetAreaIndex(player.transform.position.y) + 1) * areaHeight);
         InitializePlatformSource();
     }
 
@@ -103,7 +94,6 @@ public class EndlessLevelGenerator : MonoBehaviour
         worldHalfWidth = gameBorder.bounds.extents.x;
 
         RefreshArea();
-        RefreshBoss();
         BuildPlatforms();
 
         hud.UpdateScore(player.transform.position.y);
@@ -112,16 +102,14 @@ public class EndlessLevelGenerator : MonoBehaviour
     public void ResetRun()
     {
         ClearSpawnedObjects();
-        ClearBoss();
 
-        currentBossArea = GetAreaIndex(player.transform.position.y);
         platformCounter = 0;
         activeArea = -1;
         recentPlatformXs.Clear();
         weaponPickupSpawned = false;
         checkpointPickupSpawned = false;
         nextWeaponY = Mathf.Max((unlockedWeaponCount + 1) * halfAreaHeight, player.transform.position.y + startPlatformSpacing);
-        nextCheckpointY = Mathf.Max((currentBossArea + 1) * areaHeight, areaHeight);
+        nextCheckpointY = Mathf.Max((GetAreaIndex(player.transform.position.y) + 1) * areaHeight, areaHeight);
         InitializePlatformSource();
         PlaceWeaponPickup();
         PlaceCheckpointPickup();
@@ -138,14 +126,6 @@ public class EndlessLevelGenerator : MonoBehaviour
         spawnedObjects.Clear();
         if (checkpointPlatform != null)
             spawnedObjects.Add(checkpointPlatform);
-    }
-
-    private void ClearBoss()
-    {
-        Destroy(activeBoss);
-        Destroy(bossGate);
-        activeBoss = null;
-        bossGate = null;
     }
 
     private void InitializePlatformSource()
@@ -193,46 +173,6 @@ public class EndlessLevelGenerator : MonoBehaviour
         platformSource.GetComponent<SpriteRenderer>().color = platformColors[areaIdx % platformColors.Length];
     }
 
-    private void RefreshBoss()
-    {
-        if (activeBoss != null)
-        {
-            player.SetHeightLimit(activeGateY - 0.04f);
-            return;
-        }
-
-        player.SetHeightLimit(float.PositiveInfinity);
-
-        if (bossGate != null)
-        {
-            Destroy(bossGate);
-            bossGate = null;
-        }
-
-        int upcomingArea = Mathf.Max(1, GetAreaIndex(player.transform.position.y) + 1);
-        float gateY = upcomingArea * areaHeight - 0.35f;
-
-        if (upcomingArea > currentBossArea && player.transform.position.y >= gateY - bossSpawnLead)
-            SpawnBoss(upcomingArea, gateY);
-    }
-
-    private void SpawnBoss(int areaIdx, float gateY)
-    {
-        currentBossArea = areaIdx;
-        activeGateY = gateY;
-
-        activeBoss = Instantiate(enemyPrefab, new Vector3(0f, gateY - 0.72f, 0f), Quaternion.identity);
-        activeBoss.name = $"Area {areaIdx} Boss";
-        activeBoss.transform.localScale *= 2.25f;
-        activeBoss.GetComponent<DamageComponent>().SetMaxHealth(bossHealth);
-
-        bossGate = CreatePlatform(0f, gateY, worldHalfWidth * 2.15f, areaIdx, trackObject: false);
-        bossGate.name = $"Area {areaIdx} Checkpoint Gate";
-        bossGate.GetComponent<Collider2D>().isTrigger = true;
-
-        player.SetHeightLimit(gateY - 0.04f);
-    }
-
     private void BuildPlatforms()
     {
         float targetY = GetGenerationTargetY();
@@ -258,11 +198,7 @@ public class EndlessLevelGenerator : MonoBehaviour
 
     private float GetGenerationTargetY()
     {
-        float targetY = player.transform.position.y + cam.orthographicSize * 2f * 2.6f;
-        if (activeBoss != null)
-            targetY = Mathf.Min(targetY, activeGateY - 0.25f);
-
-        return targetY;
+        return player.transform.position.y + cam.orthographicSize * 2f * 2.6f;
     }
 
     private int GetDifficultyTier(float yPosition)

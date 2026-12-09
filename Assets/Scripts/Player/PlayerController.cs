@@ -46,7 +46,6 @@ public class PlayerController : MonoBehaviour
     private InputAction moveAction;
     private float horizontalInput;
     private Vector2 externalVelocity;
-    private float heightLimit = float.PositiveInfinity;
     private Collider2D gameBorder;
     private Collider2D playerCollider;
     private readonly Collider2D[] contactResults = new Collider2D[8];
@@ -116,12 +115,6 @@ public class PlayerController : MonoBehaviour
             return;
         }
 
-        if (position.y >= heightLimit)
-        {
-            position.y = heightLimit - 0.03f;
-            externalVelocity.y = Mathf.Min(externalVelocity.y, 0.0f);
-        }
-
         Camera mainCamera = Camera.main;
         if (mainCamera != null && mainCamera.orthographic)
         {
@@ -150,11 +143,6 @@ public class PlayerController : MonoBehaviour
         externalVelocity += force;
     }
 
-    public void SetHeightLimit(float limit)
-    {
-        heightLimit = limit;
-    }
-
     public void SetCheckpoint(Vector2 position)
     {
         checkpointPosition = position;
@@ -171,7 +159,6 @@ public class PlayerController : MonoBehaviour
         lastDeathTime = Time.time;
         externalVelocity = Vector2.zero;
         horizontalInput = 0f;
-        heightLimit = float.PositiveInfinity;
         rbody.position = checkpointPosition;
         rbody.linearVelocity = Vector2.zero;
         transform.position = checkpointPosition;
