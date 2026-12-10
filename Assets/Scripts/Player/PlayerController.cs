@@ -1,5 +1,7 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Rendering;
 
 [RequireComponent(typeof(Rigidbody2D), typeof(SpriteRenderer))]
 public class PlayerController : MonoBehaviour
@@ -43,7 +45,8 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float linearDampingHorizontalInAir = 5.0f;
 
     [SerializeField] private CrossSceneReference<GameObject> deathScreenUI;
-
+    [SerializeField] private Material flashMaterial;
+    private Material defualtMaterial;
     private DamageComponent damageComp;
     private SpriteRenderer spriteRenderer;
     private Rigidbody2D rbody;
@@ -78,6 +81,7 @@ public class PlayerController : MonoBehaviour
         spriteRenderer = GetComponent<SpriteRenderer>();
         rbody = GetComponent<Rigidbody2D>();
         playerCollider = GetComponent<Collider2D>();
+        defualtMaterial = spriteRenderer.material;
         moveAction = InputSystem.actions.FindAction("Move");
         bottomPosition = transform.position;
         checkpointPosition = bottomPosition;
@@ -199,6 +203,26 @@ public class PlayerController : MonoBehaviour
             generator.ResetRun();
         }
     }
+
+    /// <summary>
+    /// switch to flash material when hit
+    /// </summary>
+    public void onDamageTaken()
+    {
+        spriteRenderer.material = flashMaterial;
+        StopAllCoroutines();
+        StartCoroutine(StopFlash());
+    }
+
+    /// <summary>
+    /// stops hitflash after 0.2 seconds
+    /// </summary>
+    private IEnumerator StopFlash()
+    {
+        yield return new WaitForSeconds(0.2f);
+        spriteRenderer.material = defualtMaterial;
+    }
+
 
 
     /// <summary>

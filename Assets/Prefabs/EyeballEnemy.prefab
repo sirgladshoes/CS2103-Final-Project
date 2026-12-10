@@ -168,7 +168,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.16, y: 0.16}
+    oldSize: {x: 0.16666667, y: 0.16666667}
     newSize: {x: 0.16, y: 0.16}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -216,6 +216,25 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   maxHealth: 3
+  OnDeathEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  onDamageEvent:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2895861698938936905}
+        m_TargetAssemblyTypeName: EyeballEnemy, Assembly-CSharp
+        m_MethodName: onDamageTaken
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  playAudio: 0
 --- !u!61 &3237375132995699735
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -254,7 +273,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.16, y: 0.16}
+    oldSize: {x: 0.16666667, y: 0.16666667}
     newSize: {x: 0.16, y: 0.16}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -287,6 +306,7 @@ MonoBehaviour:
   attackDuration: 0.2
   agroDistance: 2
   attackDistance: 1.5
+  flashMaterial: {fileID: -876546973899608171, guid: 823a5c550c8202f4b9d953131c705153, type: 3}
   firepoint: {fileID: 8721292853631987927}
 --- !u!114 &899605004987146392
 MonoBehaviour:

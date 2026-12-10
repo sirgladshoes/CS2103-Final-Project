@@ -1149,46 +1149,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 4434757659133507830, guid: 5b56e2a7da60c6d4db63f40db7b8bf2d, type: 3}
-      propertyPath: deathScreenUI.key
-      value: 0c96b1c496314512bd3d8a456b8ba3c4
-      objectReference: {fileID: 0}
-    - target: {fileID: 4434757659133507830, guid: 5b56e2a7da60c6d4db63f40db7b8bf2d, type: 3}
-      propertyPath: deathScreenUI.globalObjectId
-      value: GlobalObjectId_V1-2-469a6b68d6cb09745894bc41c6187fd5-2121438422-0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4995229783562125509, guid: 5b56e2a7da60c6d4db63f40db7b8bf2d, type: 3}
-      propertyPath: playAudio
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4995229783562125509, guid: 5b56e2a7da60c6d4db63f40db7b8bf2d, type: 3}
-      propertyPath: OnDeathEvent.m_PersistentCalls.m_Calls.Array.size
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4995229783562125509, guid: 5b56e2a7da60c6d4db63f40db7b8bf2d, type: 3}
-      propertyPath: OnDeathEvent.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4995229783562125509, guid: 5b56e2a7da60c6d4db63f40db7b8bf2d, type: 3}
-      propertyPath: OnDeathEvent.m_PersistentCalls.m_Calls.Array.data[0].m_Target
-      value: 
-      objectReference: {fileID: 4565178500280864139}
-    - target: {fileID: 4995229783562125509, guid: 5b56e2a7da60c6d4db63f40db7b8bf2d, type: 3}
-      propertyPath: OnDeathEvent.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 4995229783562125509, guid: 5b56e2a7da60c6d4db63f40db7b8bf2d, type: 3}
-      propertyPath: OnDeathEvent.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: ResetToBottom
-      objectReference: {fileID: 0}
-    - target: {fileID: 4995229783562125509, guid: 5b56e2a7da60c6d4db63f40db7b8bf2d, type: 3}
-      propertyPath: OnDeathEvent.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: PlayerController, Assembly-CSharp
-      objectReference: {fileID: 0}
-    - target: {fileID: 4995229783562125509, guid: 5b56e2a7da60c6d4db63f40db7b8bf2d, type: 3}
-      propertyPath: OnDeathEvent.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
-      value: UnityEngine.Object, UnityEngine
-      objectReference: {fileID: 0}
     - target: {fileID: 5735174616886044247, guid: 5b56e2a7da60c6d4db63f40db7b8bf2d, type: 3}
       propertyPath: m_Name
       value: Player
@@ -1197,10 +1157,6 @@ PrefabInstance:
       propertyPath: hud
       value: 
       objectReference: {fileID: 822667818}
-    - target: {fileID: 7612167204281770015, guid: 5b56e2a7da60c6d4db63f40db7b8bf2d, type: 3}
-      propertyPath: bossHealth
-      value: 8
-      objectReference: {fileID: 0}
     - target: {fileID: 7875253067391178062, guid: 5b56e2a7da60c6d4db63f40db7b8bf2d, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -1246,17 +1202,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5b56e2a7da60c6d4db63f40db7b8bf2d, type: 3}
---- !u!114 &4565178500280864139 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 4434757659133507830, guid: 5b56e2a7da60c6d4db63f40db7b8bf2d, type: 3}
-  m_PrefabInstance: {fileID: 4565178500280864138}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e2abb2d19cd9e504eb62c0537288eb1f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerController
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

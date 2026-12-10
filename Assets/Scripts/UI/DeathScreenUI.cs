@@ -8,8 +8,12 @@ public class DeathScreenUI : MonoBehaviour
     private PanelRenderer panelRenderer;
     [SerializeField] private GameObject mainMenuPanel;
 
+
     private Button playButton;
 
+    /// <summary>
+    /// pauses the game and sets up the panelrenderer
+    /// </summary>
     private void OnEnable()
     {
         panelRenderer = GetComponent<PanelRenderer>();
@@ -21,6 +25,9 @@ public class DeathScreenUI : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// 
+    /// </summary>
     private void OnDisable()
     {
         panelRenderer.UnregisterUIReloadCallback(OnUIReloaded);

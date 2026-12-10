@@ -7,10 +7,12 @@ public class DamageComponent : MonoBehaviour
     [SerializeField]
     private float maxHealth = 10f;
     public UnityEvent OnDeathEvent;
+    public UnityEvent onDamageEvent;
     private float health;
 
     [SerializeField]
     private bool playAudio = false;
+
 
     /// <summary>
     /// sets health to maxHealth on creation
@@ -53,19 +55,22 @@ public class DamageComponent : MonoBehaviour
     }
 
     /// <summary>
-    /// subtracts damage from health and calls onDeathEvent if health <= 0
+    /// subtracts damage from health, calls onDamageEvent and calls onDeathEvent if health <= 0
     /// </summary>
     /// <param name="damage">the amount to subtract from health</param>
     public void takeDamage(float damage)
     {
         health -= damage;
+        onDamageEvent?.Invoke();
         if (health <= 0f)
         {
             OnDeathEvent?.Invoke();
         }
 
         if (playAudio)
+        {
             GlobalAudio.PlayDamageSFX();
+        }
     }
 
 
