@@ -25,6 +25,8 @@ public class GlobalAudio : MonoBehaviour
 
     private static GlobalAudio instance;
 
+    private AudioSource deathSoundSource = null;
+
     private void Start()
     {
         instance = this;
@@ -54,6 +56,16 @@ public class GlobalAudio : MonoBehaviour
         switch (currentState)
         {
             case AudioState.MainMenu:
+                if(deathSoundSource != null && deathSoundSource.isPlaying)
+                {
+                    deathSoundSource.Stop();
+                    deathSoundSource = null;
+                }
+                else
+                {
+                    deathSoundSource = null;
+                }
+
                 StartCoroutine(TransitionAudio(0.6f, 0f, -80f));
                 gameAudioSource.Stop();
                 break;
@@ -62,11 +74,31 @@ public class GlobalAudio : MonoBehaviour
                 gameAudioSource.time = 0f;
                 gameAudioSource.Play();
 
+                if (deathSoundSource != null && deathSoundSource.isPlaying)
+                {
+                    deathSoundSource.Stop();
+                    deathSoundSource = null;
+                }
+                else
+                {
+                    deathSoundSource = null;
+                }
+
                 StartCoroutine(TransitionAudio(0.6f, -80f, 0f));
                 break;
             case AudioState.DeathScreen:
+                if (deathSoundSource != null && deathSoundSource.isPlaying)
+                {
+                    deathSoundSource.Stop();
+                    deathSoundSource = null;
+                }
+                else
+                {
+                    deathSoundSource = null;
+                }
+
                 StartCoroutine(TransitionAudio(0.3f, -80f, -80f));
-                PlaySFX(deathSoundClip);
+                deathSoundSource = PlaySFX(deathSoundClip, 0.4f, false);
                 break;
         }
     }
@@ -115,30 +147,33 @@ public class GlobalAudio : MonoBehaviour
             : -80f;
     }
 
-    public void PlaySFX(AudioClip clip, float volume = 1f)
+    public AudioSource PlaySFX(AudioClip clip, float volume = 1f, bool spatial = true)
     {
         if (clip != null)
         {
-            PlaySFXAtPoint(clip, Camera.main.transform.position, volume);
+            return PlaySFXAtPoint(clip, Camera.main.transform.position, volume, spatial);
         }
+
+        return null;
     }
 
-    public void PlaySFXAtPoint(AudioClip clip, Vector3 position, float volume = 1f)
+    public AudioSource PlaySFXAtPoint(AudioClip clip, Vector3 position, float volume = 1f, bool spatial = true)
     {
-        PlaySFXAtPointRaw(clip, position, clip.length, volume);
+        return PlaySFXAtPointRaw(clip, position, clip.length, volume, spatial);
     }
 
-    public void PlaySFXAtPointRaw(AudioResource resource, Vector3 position, float length, float volume)
+    public AudioSource PlaySFXAtPointRaw(AudioResource resource, Vector3 position, float length, float volume, bool spatial)
     {
         GameObject obj = new GameObject("SFX " + resource.name);
         obj.transform.position = position;
         AudioSource obj2 = (AudioSource)obj.AddComponent(typeof(AudioSource));
         obj2.resource = resource;
-        obj2.spatialBlend = 1f;
+        obj2.spatialBlend = spatial ? 1f : 0f;
         obj2.outputAudioMixerGroup = sfxMixerGroup;
         obj2.volume = volume;
         obj2.Play();
         Object.Destroy(obj, length * ((Time.timeScale < 0.01f) ? 0.01f : Time.timeScale));
+        return obj2;
     }
 
     public static void PlayUpgradeSFX()
@@ -177,6 +212,6 @@ public class GlobalAudio : MonoBehaviour
 
     public void PlaySFX_member(AudioResource audio)
     {
-        PlaySFXAtPointRaw(audio, Camera.main.transform.position, 1.0f, 1.0f);
+        PlaySFXAtPointRaw(audio, Camera.main.transform.position, 1.0f, 1.0f, true);
     }
 }
