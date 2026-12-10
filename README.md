@@ -113,6 +113,7 @@ A JUnit testing suite for your non-GUI methods
 ### Technologies used:
 
 - Unity6
+- C#
 - Visual Studio Code
 - LibreSprite
 - Audacity
