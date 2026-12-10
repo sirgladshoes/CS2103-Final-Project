@@ -66,7 +66,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -189,6 +189,10 @@ MonoBehaviour:
   linearDampingInAir: 0.1
   linearDampingOnGround: 10
   linearDampingHorizontalInAir: 5
+  deathScreenUI:
+    key: 0c96b1c496314512bd3d8a456b8ba3c4
+    globalObjectId: GlobalObjectId_V1-2-469a6b68d6cb09745894bc41c6187fd5-2121438422-0
+  flashMaterial: {fileID: 2100000, guid: 018faf30f0800f14480f15561b289dff, type: 2}
 --- !u!114 &1144701886416395161
 MonoBehaviour:
   m_ObjectHideFlags: 2
@@ -241,6 +245,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 1e8a3b1465294d44b17a4eb9dcf0df1c, type: 2}
   - {fileID: 11400000, guid: e15cd7a760a74803b899c6f87e5f6d48, type: 2}
   - {fileID: 11400000, guid: 8891009961dfab845b6bb3019a2ed288, type: 2}
+  weaponUnlockQueue: []
   areaHeight: 12
   halfAreaHeight: 6
   startPlatformSpacing: 0.68
@@ -251,8 +256,7 @@ MonoBehaviour:
   playerWidthMultiplier: 2.2
   smallPlatformScaleStep: 0.3
   smallPlatformHorizontalFactor: 0.38
-  bossSpawnLead: 2.4
-  bossHeight: 60
+  hud: {fileID: 0}
 --- !u!114 &4995229783562125509
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -266,6 +270,37 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DamageComponent
   maxHealth: 10
+  OnDeathEvent:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 4434757659133507830}
+        m_TargetAssemblyTypeName: PlayerController, Assembly-CSharp
+        m_MethodName: ResetToBottom
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  onDamageEvent:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 4434757659133507830}
+        m_TargetAssemblyTypeName: PlayerController, Assembly-CSharp
+        m_MethodName: onDamageTaken
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  playAudio: 1
 --- !u!1 &6889317922886107935
 GameObject:
   m_ObjectHideFlags: 0

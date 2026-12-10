@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using UnityEngine;
 
 public abstract class Enemy : MonoBehaviour
@@ -18,6 +19,8 @@ public abstract class Enemy : MonoBehaviour
     [SerializeField] protected float attackDuration = 0.2f;
     [SerializeField] protected float agroDistance = 2f;
     [SerializeField] protected float attackDistance = 1.5f;
+    [SerializeField] private Material flashMaterial;
+    private Material defualtMaterial;
 
     protected Rigidbody2D rbody;
     protected Vector2 direction;
@@ -33,6 +36,7 @@ public abstract class Enemy : MonoBehaviour
 
         rbody = GetComponent<Rigidbody2D>();
         spriteRenderer = GetComponent<SpriteRenderer>();
+        defualtMaterial = spriteRenderer.material;
 
         sm = new StateMachine();
         sm.setTransitionFunction(onStateTransition);
@@ -66,6 +70,25 @@ public abstract class Enemy : MonoBehaviour
         {
             spriteRenderer.sprite = idleSprite;
         }
+    }
+
+    /// <summary>
+    /// switch to flash material when hit
+    /// </summary>
+    public void onDamageTaken()
+    {
+        spriteRenderer.material = flashMaterial;
+        StopAllCoroutines();
+        StartCoroutine(StopFlash());
+    }
+
+    /// <summary>
+    /// stops hitflash after 0.2 seconds
+    /// </summary>
+    private IEnumerator StopFlash()
+    {
+        yield return new WaitForSeconds(0.2f);
+        spriteRenderer.material = defualtMaterial;
     }
 
 }
