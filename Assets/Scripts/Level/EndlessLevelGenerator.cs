@@ -49,7 +49,9 @@ public class EndlessLevelGenerator : MonoBehaviour
     [SerializeField] private Hud hud;
     private GameObject platformSource;
     private GameObject checkpointPlatform;
-    private Camera cam;
+    [SerializeField]
+    private CrossSceneReference<Camera> cam;
+    [SerializeField]
     private Collider2D gameBorder;
 
     private float baseGroundWidth;
@@ -68,12 +70,12 @@ public class EndlessLevelGenerator : MonoBehaviour
     private bool weaponPickupSpawned;
     private bool checkpointPickupSpawned;
 
+    private bool isInitialized = false;
+
     private void Start()
     {
         player = GetComponent<PlayerController>();
         weaponController = GetComponentInChildren<WeaponController>();
-        cam = Camera.main;
-        gameBorder = GameObject.Find("Game Borders").GetComponent<Collider2D>();
 
         foreach(WeaponMaker weapon in weaponUnlocks)
         {
@@ -85,11 +87,19 @@ public class EndlessLevelGenerator : MonoBehaviour
 
         nextWeaponY = Mathf.Max(halfAreaHeight, player.transform.position.y + startPlatformSpacing);
         nextCheckpointY = Mathf.Max(areaHeight, (GetAreaIndex(player.transform.position.y) + 1) * areaHeight);
-        InitializePlatformSource();
     }
 
     private void Update()
     {
+        if (cam.Value == null)
+            return;
+
+        if(!isInitialized)
+        {
+            InitializePlatformSource();
+            isInitialized = true;
+        }
+
         worldHalfWidth = gameBorder.bounds.extents.x;
 
         RefreshArea();
@@ -131,6 +141,11 @@ public class EndlessLevelGenerator : MonoBehaviour
     {
         platformSource = FindHighestGroundObject(out float highestTop);
 
+        if(platformSource == null)
+        {
+            return;
+        }
+
         BoxCollider2D sourceBox = platformSource.GetComponent<BoxCollider2D>();
         baseGroundWidth = sourceBox.size.x;
         baseGroundHeight = sourceBox.size.y;
@@ -142,7 +157,7 @@ public class EndlessLevelGenerator : MonoBehaviour
 
     private GameObject FindHighestGroundObject(out float highestTop)
     {
-        GameObject[] sceneObjects = FindObjectsByType<GameObject>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
+        GameObject[] sceneObjects = FindObjectsByType<GameObject>(FindObjectsInactive.Exclude);
         highestTop = float.NegativeInfinity;
         GameObject highestGround = null;
 
@@ -168,7 +183,7 @@ public class EndlessLevelGenerator : MonoBehaviour
         if (areaIdx == activeArea) return;
 
         activeArea = areaIdx;
-        cam.backgroundColor = areaColors[areaIdx % areaColors.Length];
+        cam.Value.backgroundColor = areaColors[areaIdx % areaColors.Length];
         platformSource.GetComponent<SpriteRenderer>().color = platformColors[areaIdx % platformColors.Length];
     }
 
@@ -197,7 +212,7 @@ public class EndlessLevelGenerator : MonoBehaviour
 
     private float GetGenerationTargetY()
     {
-        return player.transform.position.y + cam.orthographicSize * 2f * 2.6f;
+        return player.transform.position.y + cam.Value.orthographicSize * 2f * 2.6f;
     }
 
     private int GetDifficultyTier(float yPosition)

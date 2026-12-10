@@ -257,6 +257,10 @@ MonoBehaviour:
   smallPlatformScaleStep: 0.3
   smallPlatformHorizontalFactor: 0.38
   hud: {fileID: 0}
+  cam:
+    key: 
+    globalObjectId: 
+  gameBorder: {fileID: 0}
 --- !u!114 &4995229783562125509
 MonoBehaviour:
   m_ObjectHideFlags: 0

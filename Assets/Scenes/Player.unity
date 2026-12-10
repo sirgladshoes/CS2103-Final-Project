@@ -1149,6 +1149,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 4434757659133507830, guid: 5b56e2a7da60c6d4db63f40db7b8bf2d, type: 3}
+      propertyPath: deathScreenUI.key
+      value: 0c96b1c496314512bd3d8a456b8ba3c4
+      objectReference: {fileID: 0}
+    - target: {fileID: 4434757659133507830, guid: 5b56e2a7da60c6d4db63f40db7b8bf2d, type: 3}
+      propertyPath: deathScreenUI.globalObjectId
+      value: GlobalObjectId_V1-2-469a6b68d6cb09745894bc41c6187fd5-2121438422-0
+      objectReference: {fileID: 0}
     - target: {fileID: 5735174616886044247, guid: 5b56e2a7da60c6d4db63f40db7b8bf2d, type: 3}
       propertyPath: m_Name
       value: Player
@@ -1157,6 +1165,22 @@ PrefabInstance:
       propertyPath: hud
       value: 
       objectReference: {fileID: 822667818}
+    - target: {fileID: 7612167204281770015, guid: 5b56e2a7da60c6d4db63f40db7b8bf2d, type: 3}
+      propertyPath: cam.key
+      value: 5a34d52010a844c0a1d67d5b7aa102fe
+      objectReference: {fileID: 0}
+    - target: {fileID: 7612167204281770015, guid: 5b56e2a7da60c6d4db63f40db7b8bf2d, type: 3}
+      propertyPath: bossHealth
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 7612167204281770015, guid: 5b56e2a7da60c6d4db63f40db7b8bf2d, type: 3}
+      propertyPath: gameBorder
+      value: 
+      objectReference: {fileID: 385222786}
+    - target: {fileID: 7612167204281770015, guid: 5b56e2a7da60c6d4db63f40db7b8bf2d, type: 3}
+      propertyPath: cam.globalObjectId
+      value: GlobalObjectId_V1-2-fe95e8a1429c9cc44a9f763c1fc24a22-519420031-0
+      objectReference: {fileID: 0}
     - target: {fileID: 7875253067391178062, guid: 5b56e2a7da60c6d4db63f40db7b8bf2d, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
