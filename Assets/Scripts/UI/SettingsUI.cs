@@ -7,6 +7,8 @@ public class SettingsUI : MonoBehaviour
     private PanelRenderer panelRenderer;
     private SettingsProvider settingsProvider;
 
+    private Button backButton;
+
     private void OnEnable()
     {
         panelRenderer = GetComponent<PanelRenderer>();
@@ -15,6 +17,11 @@ public class SettingsUI : MonoBehaviour
         settingsProvider = new PlayerPrefsSettingsProvider();
         settingsProvider.Load();
         PlayerController.EnableInput++;
+
+        if(backButton != null)
+        {
+            backButton.Focus();
+        }
     }
 
     private void OnDisable()
@@ -29,7 +36,7 @@ public class SettingsUI : MonoBehaviour
         VisualElement root,
         int version)
     {
-        Button backButton = root.Q<Button>("backBtn");
+        backButton = root.Q<Button>("backBtn");
 
         if (backButton != null)
         {
@@ -53,5 +60,7 @@ public class SettingsUI : MonoBehaviour
                 settingsProvider.Set("Volume", newVolume);
             });
         }
+
+        backButton.Focus();
     }
 }

@@ -54,7 +54,7 @@ TextureImporter:
   compressionQuality: 50
   spriteMode: 2
   spriteExtrude: 1
-  spriteMeshType: 1
+  spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
   spritePixelsToUnits: 96
@@ -125,12 +125,12 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 18
-        width: 65
-        height: 13
+        y: 19
+        width: 64
+        height: 11
       alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 7, y: 0, z: 7, w: 0}
       customData: 
       outline: []
       physicsShape: []
@@ -146,13 +146,13 @@ TextureImporter:
       name: environment_1
       rect:
         serializedVersion: 2
-        x: 79
-        y: 18
-        width: 34
-        height: 13
+        x: 80
+        y: 19
+        width: 32
+        height: 11
       alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 7, y: 0, z: 7, w: 0}
       customData: 
       outline: []
       physicsShape: []
@@ -168,13 +168,13 @@ TextureImporter:
       name: environment_2
       rect:
         serializedVersion: 2
-        x: 146
-        y: 10
-        width: 28
-        height: 28
+        x: 147
+        y: 11
+        width: 26
+        height: 26
       alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 9, y: 8, z: 9, w: 9}
       customData: 
       outline: []
       physicsShape: []
@@ -190,7 +190,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 4c74f50b597a54c459920404fdff13dd
     internalID: 0
     vertices: []
     indices: 
