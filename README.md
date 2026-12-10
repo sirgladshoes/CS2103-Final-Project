@@ -99,6 +99,6 @@ Technologies used:
 -Visual Studio Code
 -LibreSprite
 
-external assets:
+External assets:
 -Audio assets from pixabay
 -Score font by Daniel Lissen
