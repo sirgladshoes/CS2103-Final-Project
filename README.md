@@ -113,6 +113,8 @@ A JUnit testing suite for your non-GUI methods
 - Unity6
 - Visual Studio Code
 - LibreSprite
+- Audacity
+- GIMP
 
 ### External assets:
 
