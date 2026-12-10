@@ -63,12 +63,17 @@ public class PlayerController : MonoBehaviour
     private bool isGrounded;
     private bool isHittingCeiling;
 
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+    private static void Initialize()
+    {
+        EnableInput = 0;
+    }
+
     /// <summary>
     /// assigns components and finds game border
     /// </summary>
     private void Awake()
     {
-        EnableInput = 1;
         damageComp = GetComponent<DamageComponent>();
         spriteRenderer = GetComponent<SpriteRenderer>();
         rbody = GetComponent<Rigidbody2D>();
