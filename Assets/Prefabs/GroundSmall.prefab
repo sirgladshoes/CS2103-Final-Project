@@ -87,8 +87,8 @@ SpriteRenderer:
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
-  m_DrawMode: 0
-  m_Size: {x: 1.8333334, y: 0.16666667}
+  m_DrawMode: 1
+  m_Size: {x: 0.3333333, y: 0.1133333}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -130,15 +130,15 @@ BoxCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0.0016347244, y: -0.00022017956}
   m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
+    border: {x: 0.07291667, y: 0, z: 0.07291667, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.34, y: 0.13}
-    newSize: {x: 1.8333334, y: 0.16666667}
+    oldSize: {x: 0.33333334, y: 0.114583336}
+    newSize: {x: 0.3333333, y: 0.1133333}
     adaptiveTilingThreshold: 0.5
-    drawMode: 0
+    drawMode: 1
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.32040483, y: 0.112909794}
+  m_Size: {x: 0.32040483, y: 0.105}
   m_EdgeRadius: 0
 --- !u!50 &6210946505880416668
 Rigidbody2D:

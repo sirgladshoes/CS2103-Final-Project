@@ -8,6 +8,9 @@ public class DeathScreenUI : MonoBehaviour
     private PanelRenderer panelRenderer;
     [SerializeField] private GameObject mainMenuPanel;
 
+
+    private Button playButton;
+
     /// <summary>
     /// pauses the game and sets up the panelrenderer
     /// </summary>
@@ -16,6 +19,10 @@ public class DeathScreenUI : MonoBehaviour
         panelRenderer = GetComponent<PanelRenderer>();
         panelRenderer.RegisterUIReloadCallback(OnUIReloaded);
         PlayerController.EnableInput++;
+        if(playButton != null)
+        {
+            playButton.Focus();
+        }
     }
 
     /// <summary>
@@ -38,7 +45,7 @@ public class DeathScreenUI : MonoBehaviour
         VisualElement root,
         int version)
     {
-        Button playButton = root.Q<Button>("playBtn");
+        playButton = root.Q<Button>("playBtn");
 
         if (playButton != null)
         {
@@ -60,5 +67,7 @@ public class DeathScreenUI : MonoBehaviour
                 GlobalAudio.State = GlobalAudio.AudioState.MainMenu;
             };
         }
+
+        playButton.Focus();
     }
 }

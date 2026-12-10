@@ -7,11 +7,18 @@ public class MainMenuUI : MonoBehaviour
     private PanelRenderer panelRenderer;
     [SerializeField] private GameObject settingsPanel;
 
+    private Button playButton;
+
     private void OnEnable()
     {
         panelRenderer = GetComponent<PanelRenderer>();
         panelRenderer.RegisterUIReloadCallback(OnUIReloaded);
         PlayerController.EnableInput++;
+
+        if(playButton != null)
+        {
+            playButton.Focus();
+        }
     }
 
     private void OnDisable()
@@ -25,7 +32,7 @@ public class MainMenuUI : MonoBehaviour
         VisualElement root,
         int version)
     {
-        Button playButton = root.Q<Button>("playBtn");
+        playButton = root.Q<Button>("playBtn");
 
         if (playButton != null)
         {
@@ -42,5 +49,7 @@ public class MainMenuUI : MonoBehaviour
         {
             settingsButton.clicked += () => settingsPanel.SetActive(true);
         }
+
+        playButton.Focus();
     }
 }

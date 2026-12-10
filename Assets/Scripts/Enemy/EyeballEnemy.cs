@@ -1,5 +1,4 @@
 using System;
-using AutoGroupGenerator;
 using UnityEngine;
 
 public class EyeballEnemy : Enemy
