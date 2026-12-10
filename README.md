@@ -7,6 +7,8 @@
 Shotgun Sheep is an arcade style highscore game where you use the knockback of your weapon to climb a procedurally generated level.
 Unlock new weapons, defeat enemies, and avoid obsticles.
 
+Play at https://cs2103-hosting.vercel.app/
+
 ### Controls:
 
 A+D to move, LMouse to shoot.
