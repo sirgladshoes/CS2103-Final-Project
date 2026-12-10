@@ -1,4 +1,8 @@
-# CS2103-Final-Project
+<p align="center">
+<img width="600" height="600" alt="game screenshot" src="https://github.com/user-attachments/assets/950c1937-f3a5-4240-9751-debce5c72f3f" />
+</p>
+
+<h1 align="center">Shotgun Sheep</h1>
 
 Shotgun Sheep is an arcade style highscore game where you use the knockback of your weapon to climb a procedurally generated level.
 Unlock new weapons, defeat enemies, and avoid obsticles.
