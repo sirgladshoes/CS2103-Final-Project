@@ -3,13 +3,16 @@
 Shotgun Sheep is an arcade style highscore game where you use the knockback of your weapon to climb a procedurally generated level.
 Unlock new weapons, defeat enemies, and avoid obsticles.
 
-Controls:
+### Controls:
+
 A+D to move, LMouse to shoot.
 LStick to move, RStick to aim, X or RT to shoot.
 
 
-Requirements:
-Classes (at least one of each)
+### Requirements:
+
+#### Classes (at least one of each)
+
   Class inheritance
   - enemies inherit from an abstract enemy class.
   
@@ -29,7 +32,7 @@ Classes (at least one of each)
   Method overriding
   - overridden onStateTransition in Eyeball enemy for projectile fireing
 
-Data structures (at least one of each)
+#### Data structures (at least one of each)
 
   ArrayList or LinkedList
   - the level generator uses C# List<T> for spawned objects, List being the modern version of ArrayList in C# 
@@ -61,14 +64,17 @@ An example of event-driven programming
 A JUnit testing suite for your non-GUI methods
 - FunctionTests contains basic tests for StateMachine, DamageComponent, and util functionality
 
-Challenges:
+### Challenges:
+
   Consistent communication between the group was a struggle.
   Working consistently with a far out deadline.
   Consistent naming conventions across teamates
   Interpreting and modifying others code
 
-Contributions:
-Finn Lajoie:
+### Contributions:
+
+#### Finn Lajoie:
+
 - StateMachine
 - Enemy implementation
 - Damage system
@@ -77,13 +83,15 @@ Finn Lajoie:
 - CloudManager and paralax
 - artwork
 
-Steven O'Mahony:
+#### Steven O'Mahony:
+
 - Level generation
 - Reusable weapon using scriptable objects
 - Projectile implementation
 - Screen wraping implementation
 
-Vlad Pashukov:
+#### Vlad Pashukov:
+
 - GUI:
   - main menu
   - settings
@@ -91,14 +99,17 @@ Vlad Pashukov:
 - SFX and music implementation
 - player controller
 
-AI usage:
+### AI usage:
+
 - temporary score HUD which was later replaced completly
 
-Technologies used:
+### Technologies used:
+
 - Unity6
 - Visual Studio Code
 - LibreSprite
 
-External assets:
+### External assets:
+
 - Audio assets from pixabay
 - Score font m3x6 by Daniel Lissen
