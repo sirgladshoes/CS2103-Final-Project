@@ -101,7 +101,7 @@ A JUnit testing suite for your non-GUI methods
   - settings
   - respawn screen
 - SFX and music implementation
-- player controller
+- Player controller
 - Multi-scene framework
 
 ### AI usage:
