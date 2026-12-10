@@ -101,4 +101,4 @@ Technologies used:
 
 External assets:
 -Audio assets from pixabay
--Score font by Daniel Lissen
+-Score font m3x6 by Daniel Lissen
