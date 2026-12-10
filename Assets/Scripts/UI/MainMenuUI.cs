@@ -1,5 +1,7 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
+using static UnityEngine.InputSystem.InputAction;
 
 [RequireComponent(typeof(PanelRenderer))]
 public class MainMenuUI : MonoBehaviour
@@ -8,6 +10,7 @@ public class MainMenuUI : MonoBehaviour
     [SerializeField] private GameObject settingsPanel;
 
     private Button playButton;
+    private InputAction primaryButtonAction;
 
     private void OnEnable()
     {
@@ -19,12 +22,23 @@ public class MainMenuUI : MonoBehaviour
         {
             playButton.Focus();
         }
+
+        primaryButtonAction = InputSystem.actions.FindAction("PrimaryButton");
+
+        primaryButtonAction.performed += PerformPrimaryAction;
     }
 
     private void OnDisable()
     {
         panelRenderer.UnregisterUIReloadCallback(OnUIReloaded);
         PlayerController.EnableInput--;
+        primaryButtonAction.performed -= PerformPrimaryAction;
+    }
+
+    private void PerformPrimaryAction(CallbackContext ctx)
+    {
+        GlobalAudio.State = GlobalAudio.AudioState.Game;
+        this.gameObject.SetActive(false);
     }
 
     private void OnUIReloaded(

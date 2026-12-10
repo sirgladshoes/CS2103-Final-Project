@@ -1,6 +1,9 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.Localization.Settings;
 using UnityEngine.UIElements;
+using static UnityEngine.InputSystem.InputAction;
 
 [RequireComponent(typeof(PanelRenderer))]
 public class DeathScreenUI : MonoBehaviour
@@ -8,8 +11,11 @@ public class DeathScreenUI : MonoBehaviour
     private PanelRenderer panelRenderer;
     [SerializeField] private GameObject mainMenuPanel;
 
+    private InputAction primaryButtonAction;
+    private InputAction secondaryButtonAction;
 
     private Button playButton;
+
 
     /// <summary>
     /// pauses the game and sets up the panelrenderer
@@ -23,6 +29,25 @@ public class DeathScreenUI : MonoBehaviour
         {
             playButton.Focus();
         }
+
+        primaryButtonAction = InputSystem.actions.FindAction("PrimaryButton");
+        secondaryButtonAction = InputSystem.actions.FindAction("SecondaryButton");
+
+        primaryButtonAction.performed += PerformPrimaryAction;
+        secondaryButtonAction.performed += PerformSecondaryAction;
+    }
+
+    private void PerformPrimaryAction(CallbackContext ctx)
+    {
+        GlobalAudio.State = GlobalAudio.AudioState.Game;
+        this.gameObject.SetActive(false);
+    }
+
+    private void PerformSecondaryAction(CallbackContext ctx)
+    {
+        mainMenuPanel.SetActive(true);
+        StartCoroutine(InvokeNextFrame(() => this.gameObject.SetActive(false)));
+        GlobalAudio.State = GlobalAudio.AudioState.MainMenu;
     }
 
     /// <summary>
@@ -32,6 +57,8 @@ public class DeathScreenUI : MonoBehaviour
     {
         panelRenderer.UnregisterUIReloadCallback(OnUIReloaded);
         PlayerController.EnableInput--;
+        primaryButtonAction.performed -= PerformPrimaryAction;
+        secondaryButtonAction.performed -= PerformSecondaryAction;
     }
 
     IEnumerator InvokeNextFrame(System.Action callback)
