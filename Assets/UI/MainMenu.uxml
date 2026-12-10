@@ -1,5 +1,14 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
-    <ui:VisualElement style="flex-grow: 1; position: relative; top: 0;">
-        <ui:Image source="project://database/Assets/UI/Images/banner.png?fileID=2800000&amp;guid=0c93d7e406c86cd4580cc41c5c2502ff&amp;type=3#banner" style="backdrop-filter: blur(6.29);"/>
+    <Style src="project://database/Assets/UI/style.uss?fileID=7433441132597879392&amp;guid=fcdcd1678bc5daa468ae822cbebf9965&amp;type=3#style"/>
+    <ui:VisualElement style="flex-grow: 1; position: absolute; top: 0; justify-content: center; align-self: center; align-content: center; align-items: center; left: 0; bottom: 0; right: 0; background-color: rgb(17, 44, 75);"/>
+    <ui:VisualElement name="VisualElement" style="flex-grow: 1; align-items: center; justify-content: center; align-self: center; filter: drop-shadow(0 0 5.58 rgba(0, 0, 0, 0.565)); align-content: center;">
+        <ui:Label text="&lt;color=red&gt;Shotgun&lt;/color&gt;&#10;&lt;color=orange&gt;Sheep&lt;/color&gt;" enable-rich-text="true" name="Label" class="banner-text" style="color: rgb(255, 255, 255); -unity-text-align: middle-center; -unity-font-style: bold; font-size: 41px; filter: none; backdrop-filter: none; opacity: 1; display: flex; visibility: visible; overflow: visible;"/>
+        <ui:VisualElement name="VisualElement" style="flex-grow: 0; width: auto; height: auto; max-height: none; max-width: none; aspect-ratio: auto; min-width: 0; min-height: 0; justify-content: center; flex-shrink: 1; position: relative; align-items: center; align-self: stretch; align-content: center; flex-direction: row; flex-wrap: nowrap; top: auto;">
+            <ui:Button text="Play" name="playBtn" class="uibutton"/>
+            <ui:Button text="Settings" name="settingsBtn" class="uibutton"/>
+        </ui:VisualElement>
+        <ui:Label text="Finn • Steven • Vlad " name="Label" style="top: auto; color: rgb(255, 255, 255); -unity-font-style: bold;"/>
+        <ui:Image source="project://database/Assets/Art/sheep.png?fileID=-8636221404721523813&amp;guid=02ae8112d771e6241887d944a42f6323&amp;type=3#sheep_0" style="position: absolute; height: 81px; width: 97px; top: 30%; left: auto; rotate: -40deg; right: -25%;"/>
+        <ui:Image source="project://database/Assets/Art/weapons1.png?fileID=9080662666104208567&amp;guid=7599394e724e60749b513f94b39eeab0&amp;type=3#weapons1_0" style="position: absolute; height: 47px; width: 47px; top: 45%; left: auto; rotate: -295deg; right: -18%;"/>
     </ui:VisualElement>
 </ui:UXML>

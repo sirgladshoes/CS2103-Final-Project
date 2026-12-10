@@ -21,3 +21,4 @@ MonoBehaviour:
   projectileSpeed: 5
   pellets: 1
   spread: 0
+  shootAudio: {fileID: 6418180475301049370, guid: 5cdc48f0e8ffe2744ade7ca783594da9, type: 2}

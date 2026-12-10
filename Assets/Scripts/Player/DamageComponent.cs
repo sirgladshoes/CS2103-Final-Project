@@ -4,11 +4,13 @@ using UnityEngine.Events;
 
 public class DamageComponent : MonoBehaviour
 {
-    [SerializeField] 
-    private float maxHealth = 10f;
     [SerializeField]
-    public Action onDeathEvent;
+    private float maxHealth = 10f;
+    public UnityEvent OnDeathEvent;
     private float health;
+
+    [SerializeField]
+    private bool playAudio = false;
 
     /// <summary>
     /// sets health to maxHealth on creation
@@ -16,6 +18,11 @@ public class DamageComponent : MonoBehaviour
     private void Start()
     {
         health = maxHealth;
+
+        if (OnDeathEvent == null)
+        {
+            OnDeathEvent = new UnityEvent();
+        }
     }
 
     /// <summary>
@@ -54,14 +61,17 @@ public class DamageComponent : MonoBehaviour
         health -= damage;
         if (health <= 0f)
         {
-            onDeathEvent?.Invoke();
+            OnDeathEvent?.Invoke();
         }
+
+        if (playAudio)
+            GlobalAudio.PlayDamageSFX();
     }
 
 
     /// <returns>gives health as a percent of maxHealth</returns>
     public float getHealthAsPercent()
     {
-        return health/maxHealth;
+        return health / maxHealth;
     }
 }

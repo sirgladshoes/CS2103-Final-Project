@@ -34,11 +34,15 @@ public class PlayerController : MonoBehaviour
         maxNormalAngle = 280f
     };
 
-    
+    public static int EnableInput { get; set; }
+
+
     [SerializeField] private float moveSpeed = 150f;
     [SerializeField] private float linearDampingInAir = 0.1f;
     [SerializeField] private float linearDampingOnGround = 10.0f;
     [SerializeField] private float linearDampingHorizontalInAir = 5.0f;
+
+    [SerializeField] private CrossSceneReference<GameObject> deathScreenUI;
 
     private DamageComponent damageComp;
     private SpriteRenderer spriteRenderer;
@@ -64,8 +68,8 @@ public class PlayerController : MonoBehaviour
     /// </summary>
     private void Awake()
     {
+        EnableInput = 1;
         damageComp = GetComponent<DamageComponent>();
-        damageComp.onDeathEvent += ResetToBottom;
         spriteRenderer = GetComponent<SpriteRenderer>();
         rbody = GetComponent<Rigidbody2D>();
         playerCollider = GetComponent<Collider2D>();
@@ -80,7 +84,7 @@ public class PlayerController : MonoBehaviour
     /// </summary>
     private void Update()
     {
-        if (moveAction == null)
+        if (moveAction == null || EnableInput != 0)
             return;
 
         horizontalInput = moveAction.ReadValue<Vector2>().x;
@@ -96,7 +100,7 @@ public class PlayerController : MonoBehaviour
     /// </summary>
     private void FixedUpdate()
     {
-        if (rbody == null)
+        if (rbody == null || EnableInput != 0)
             return;
 
         externalVelocity += Physics2D.gravity * Time.fixedDeltaTime;
@@ -172,6 +176,9 @@ public class PlayerController : MonoBehaviour
         {
             return;
         }
+
+        GlobalAudio.State = GlobalAudio.AudioState.DeathScreen;
+        deathScreenUI.Value.SetActive(true);
 
         damageComp.resetHealth();
         lastDeathTime = Time.time;

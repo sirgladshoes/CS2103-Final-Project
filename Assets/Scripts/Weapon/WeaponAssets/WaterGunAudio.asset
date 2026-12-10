@@ -1,0 +1,148 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1233149941 &-6198159040399076404
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: freesound_community-sfx_jump_07-80241_{-6198159040399076404}
+  m_AudioClip: {fileID: 8300000, guid: d290f6575de422145a3f2e4d6a0c4f8b, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1233149941 &-5250686447392551401
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: lumora_studios-pixel-jump-319167_{-5250686447392551401}
+  m_AudioClip: {fileID: 8300000, guid: d1bd289946ca7414db897a8bd734d053, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1233149941 &-4833258904530458324
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 47313572-8-bit-game-sfx-sound-21-269970_{-4833258904530458324}
+  m_AudioClip: {fileID: 8300000, guid: b143e31ff63bbf545873fc6ba4acb5c7, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1233149941 &-2392840959788947785
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: lesiakower-coin-collect-retro-8-bit-sound-effect-145251_{-2392840959788947785}
+  m_AudioClip: {fileID: 8300000, guid: 126b9d0c296ceb94a849a982c3ad9a08, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1233149941 &-1295898276334880794
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: r0t0r-8-bit-laser-151672_{-1295898276334880794}
+  m_AudioClip: {fileID: 8300000, guid: 1a9fe92aa43bcbc45b675a0465e8fd21, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1233149941 &-354105925345244157
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: freesound_community-zap_c_07-82067_{-354105925345244157}
+  m_AudioClip: {fileID: 8300000, guid: 815de41ae7b7f1e4f8eb19fe1ed73b3b, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1233149941 &378537964472982965
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 47313572-8-bit-game-sfx-sound-26-269962_{378537964472982965}
+  m_AudioClip: {fileID: 8300000, guid: b00a17cca9e853241a4eb9d3cfe7825b, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1233149941 &3118987876627835693
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: freesound_community-one_beep-99630_{3118987876627835693}
+  m_AudioClip: {fileID: 8300000, guid: ac2287ae334f90c41ac913258ca8932f, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1233149941 &4973262767880776766
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: floraphonic-8-bit-game-2-186976_{4973262767880776766}
+  m_AudioClip: {fileID: 8300000, guid: 7a70c54b350a3f0479209c584b567959, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1233149941 &5547921870600627429
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: edr-8-bit-jump-001-171817_{5547921870600627429}
+  m_AudioClip: {fileID: 8300000, guid: 9f11cc0a3411ccd4087343e0bd361452, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1307931743 &6418180475301049370
+AudioRandomContainer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: WaterGunAudio
+  m_Volume: 0
+  m_Pitch: 0
+  m_AutomaticTriggerTime: 0
+  m_LoopCount: 1
+  m_VolumeRandomizationRange: {x: 0, y: 0}
+  m_PitchRandomizationRange: {x: -452.1742, y: 382.60846}
+  m_AutomaticTriggerTimeRandomizationRange: {x: 0, y: 0}
+  m_LoopCountRandomizationRange: {x: 0, y: 0}
+  m_Elements:
+  - {fileID: 7225473734006889827}
+  - {fileID: -4833258904530458324}
+  - {fileID: 378537964472982965}
+  - {fileID: 5547921870600627429}
+  - {fileID: 4973262767880776766}
+  - {fileID: 3118987876627835693}
+  - {fileID: -6198159040399076404}
+  - {fileID: -354105925345244157}
+  - {fileID: -2392840959788947785}
+  - {fileID: -5250686447392551401}
+  - {fileID: -1295898276334880794}
+  m_AvoidRepeatingLast: 6
+  m_PlaybackMode: 2
+  m_TriggerMode: 0
+  m_AutomaticTriggerMode: 1
+  m_LoopMode: 2
+  m_VolumeRandomizationEnabled: 0
+  m_PitchRandomizationEnabled: 1
+  m_AutomaticTriggerTimeRandomizationEnabled: 0
+  m_LoopCountRandomizationEnabled: 0
+--- !u!1233149941 &7225473734006889827
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 47313572-8-bit-game-sfx-sound-8-269967_{7225473734006889827}
+  m_AudioClip: {fileID: 8300000, guid: db88550e65b44504aa79d25813f5564b, type: 3}
+  m_Volume: 0
+  m_Enabled: 1

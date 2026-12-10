@@ -58,3 +58,12 @@ MonoBehaviour:
       m_SubObjectGUID: 
       m_EditorAssetChanged: 0
     sceneAsset: {fileID: 102900000, guid: fe95e8a1429c9cc44a9f763c1fc24a22, type: 3}
+  - sceneGuid: 9e212476535973e43a8564dd9012155a
+    scenePath: Assets/Scenes/Audio.unity
+    sceneReference:
+      m_AssetGUID: 9e212476535973e43a8564dd9012155a
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0
+    sceneAsset: {fileID: 102900000, guid: 9e212476535973e43a8564dd9012155a, type: 3}

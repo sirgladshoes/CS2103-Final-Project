@@ -1,0 +1,93 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1233149941 &-6242009167513988969
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: lumora_studios-pixel-explosion-319166_{-6242009167513988969}
+  m_AudioClip: {fileID: 8300000, guid: 371cdaa808c0de04fba72788576dc9de, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1233149941 &-5849329770487343065
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: lesiakower-impact-sound-effect-8-bit-retro-151796_{-5849329770487343065}
+  m_AudioClip: {fileID: 8300000, guid: 1b623cd5914386a479b5af201e19ec7f, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1233149941 &-2973135135982581169
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: u_b32baquv5u-8-bit-explosion-10-340462_{-2973135135982581169}
+  m_AudioClip: {fileID: 8300000, guid: b90a8e5dcd16cdf4e913a46b054e6c4d, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1233149941 &-2460562534090763243
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: freesound_community-8-bit-explosion-95847_{-2460562534090763243}
+  m_AudioClip: {fileID: 8300000, guid: 3a87c936a275d114d914a797864db86c, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1233149941 &-2111461616027185994
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: u_b32baquv5u-8-bit-explosion-3-340456_{-2111461616027185994}
+  m_AudioClip: {fileID: 8300000, guid: a1dfbe896c63d2744aa5535cf84c7b29, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1307931743 &6418180475301049370
+AudioRandomContainer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: ShotgunAudio
+  m_Volume: 0
+  m_Pitch: 0
+  m_AutomaticTriggerTime: 0
+  m_LoopCount: 1
+  m_VolumeRandomizationRange: {x: 0, y: 0}
+  m_PitchRandomizationRange: {x: -452.1742, y: 504.34814}
+  m_AutomaticTriggerTimeRandomizationRange: {x: 0, y: 0}
+  m_LoopCountRandomizationRange: {x: 0, y: 0}
+  m_Elements:
+  - {fileID: -2460562534090763243}
+  - {fileID: -5849329770487343065}
+  - {fileID: -6242009167513988969}
+  - {fileID: -2111461616027185994}
+  - {fileID: -2973135135982581169}
+  - {fileID: 7317764501917585226}
+  m_AvoidRepeatingLast: 3
+  m_PlaybackMode: 2
+  m_TriggerMode: 0
+  m_AutomaticTriggerMode: 1
+  m_LoopMode: 2
+  m_VolumeRandomizationEnabled: 0
+  m_PitchRandomizationEnabled: 1
+  m_AutomaticTriggerTimeRandomizationEnabled: 0
+  m_LoopCountRandomizationEnabled: 0
+--- !u!1233149941 &7317764501917585226
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: u_b32baquv5u-8-bit-explosion-11-340459_{7317764501917585226}
+  m_AudioClip: {fileID: 8300000, guid: 53188288ab024ee4b89ad1515b5a3213, type: 3}
+  m_Volume: 0
+  m_Enabled: 1

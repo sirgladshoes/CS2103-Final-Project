@@ -1,0 +1,56 @@
+:root {
+
+}
+
+.uibutton {
+	background-color: rgb(18, 85, 128);
+    border: 1px solid rgb(78, 100, 255);
+    color: rgb(255, 255, 255);
+    font-size: 19px;
+    padding: 1px 4px;
+    border-radius: 8px;
+    text-shadow: 0 0 5.4px rgb(255, 255, 255);
+    -unity-font-style: bold;
+    -unity-text-auto-size: best-fit 0 100px;
+    height: 24px;
+
+    transition-property: scale, background-color, border-color, color;
+    transition-duration: 180ms;
+    transition-timing-function: ease-out;
+}
+
+.uibutton:hover {
+    scale: 1.06 1.06;
+    background-color: rgb(30, 115, 165);
+    border-color: rgb(120, 145, 255);
+    color: rgb(255, 255, 255);
+}
+
+.uibutton:active {
+    scale: 0.96 0.96;
+    background-color: rgb(10, 55, 90);
+    border-color: rgb(55, 85, 220);
+}
+
+.unity-base-slider__tracker {
+    height: 16px;
+    background-color: rgb(28, 25, 68);
+    border-radius: 8px;
+}
+
+.unity-base-slider__dragger {
+    width: 16px;
+    height: 16px;
+    background-color: rgb(85, 35, 185);
+    border: 2px solid rgb(78, 100, 55);
+    border-radius: 50%;
+}
+
+.unity-base-slider__dragger:hover {
+    background-color: rgb(85, 35, 185);
+}
+
+.unity-base-slider:active .unity-base-slider__dragger {
+    background-color: rgb(78, 100, 255);
+    border-color: white;
+}

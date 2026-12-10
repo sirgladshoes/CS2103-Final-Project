@@ -1,0 +1,115 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1233149941 &-6319370464706268559
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: freesound_community-8-bit-fireball-81148_{-6319370464706268559}
+  m_AudioClip: {fileID: 8300000, guid: ec98d8edbd63de9458beb33d54ff34c8, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1233149941 &-3236307737308618267
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: u_b32baquv5u-8-bit-explosion-11-340459_{-3236307737308618267}
+  m_AudioClip: {fileID: 8300000, guid: 53188288ab024ee4b89ad1515b5a3213, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1233149941 &2724152203505810906
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: u_b32baquv5u-8-bit-explosion-10-340462_{2724152203505810906}
+  m_AudioClip: {fileID: 8300000, guid: b90a8e5dcd16cdf4e913a46b054e6c4d, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1233149941 &3151652331997268852
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: soundreality-explosion-8-bit-8-314694_{3151652331997268852}
+  m_AudioClip: {fileID: 8300000, guid: 9468aadf4f460db45b6dc25cd3c257b1, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1233149941 &3973008462928236050
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: u_b32baquv5u-8-bit-explosion-3-340456_{3973008462928236050}
+  m_AudioClip: {fileID: 8300000, guid: a1dfbe896c63d2744aa5535cf84c7b29, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1233149941 &5126850784162880051
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 47313572-8-bit-game-sfx-sound-8-269967_{5126850784162880051}
+  m_AudioClip: {fileID: 8300000, guid: db88550e65b44504aa79d25813f5564b, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1233149941 &5314828359626731078
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: lumora_studios-pixel-explosion-319166_{5314828359626731078}
+  m_AudioClip: {fileID: 8300000, guid: 371cdaa808c0de04fba72788576dc9de, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1233149941 &6364357967026319317
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: freesound_community-8-bit-explosion-low-resonant-45659_{6364357967026319317}
+  m_AudioClip: {fileID: 8300000, guid: 96de3eb31175d5e48a602e42ce796fd0, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1307931743 &6418180475301049370
+AudioRandomContainer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: CannonAudio
+  m_Volume: 0
+  m_Pitch: 0
+  m_AutomaticTriggerTime: 0
+  m_LoopCount: 1
+  m_VolumeRandomizationRange: {x: 0, y: 0}
+  m_PitchRandomizationRange: {x: -486.95627, y: 486.95624}
+  m_AutomaticTriggerTimeRandomizationRange: {x: 0, y: 0}
+  m_LoopCountRandomizationRange: {x: 0, y: 0}
+  m_Elements:
+  - {fileID: 5314828359626731078}
+  - {fileID: 3151652331997268852}
+  - {fileID: -3236307737308618267}
+  - {fileID: 2724152203505810906}
+  - {fileID: 3973008462928236050}
+  - {fileID: -6319370464706268559}
+  - {fileID: 6364357967026319317}
+  - {fileID: 5126850784162880051}
+  m_AvoidRepeatingLast: 3
+  m_PlaybackMode: 2
+  m_TriggerMode: 0
+  m_AutomaticTriggerMode: 1
+  m_LoopMode: 2
+  m_VolumeRandomizationEnabled: 0
+  m_PitchRandomizationEnabled: 1
+  m_AutomaticTriggerTimeRandomizationEnabled: 0
+  m_LoopCountRandomizationEnabled: 0

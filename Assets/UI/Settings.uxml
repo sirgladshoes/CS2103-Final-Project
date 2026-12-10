@@ -1,0 +1,10 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI/style.uss?fileID=7433441132597879392&amp;guid=fcdcd1678bc5daa468ae822cbebf9965&amp;type=3#style"/>
+    <ui:VisualElement style="flex-grow: 1; background-color: rgba(0, 0, 0, 0.929); color: rgb(27, 27, 27); backdrop-filter: none;">
+        <ui:Label text="Settings" style="color: rgb(255, 255, 255); -unity-font-style: bold; font-size: 29px;"/>
+        <ui:ScrollView style="flex-grow: 1;">
+            <ui:Slider label="Volume" value="1" high-value="1" name="volumeSlider" direction="Horizontal" show-input-field="false" style="color: rgb(255, 255, 255); font-size: 17px; opacity: 1;"/>
+        </ui:ScrollView>
+        <ui:Button text="Back" name="backBtn" class="uibutton" style="position: relative; right: auto; top: auto; width: 65px; height: 25px;"/>
+    </ui:VisualElement>
+</ui:UXML>

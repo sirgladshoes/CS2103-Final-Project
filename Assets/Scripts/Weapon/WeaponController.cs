@@ -129,6 +129,9 @@ public class WeaponController : MonoBehaviour
         if (weapon == null || weapon.Data == null || fireAction == null)
             return;
 
+        if (PlayerController.EnableInput != 0)
+            return;
+
         bool shouldFire = weapon.Data.automatic ? fireAction.IsPressed() : fireAction.WasPressedThisFrame();
         if (shouldFire)
             weapon.TryFire(aimDirection);
@@ -145,6 +148,7 @@ public class WeaponController : MonoBehaviour
             return;
 
         weapon.SetData(newWeapon);
+        GlobalAudio.PlayUpgradeSFX();
     }
 
     /// <summary>

@@ -1,0 +1,14 @@
+OVDF v1.1
+DamageComponent, Assembly-CSharp
+MetaGuid:0548c7ea26e45f44a926fb385da0b30a
+
+# health
+Visibility: Shown
++ [Sirenix.OdinInspector.ProgressBarAttribute]
+	MaxGetter = "maxHealth"
+	ColorGetter = "RGBA(1.000, 0.222, 0.245, 1.000)"
+	Segmented = True
+	valueLabelAlignment = Center
+	ValueLabelAlignmentHasValue = True
+	drawValueLabel = True
+	DrawValueLabelHasValue = True

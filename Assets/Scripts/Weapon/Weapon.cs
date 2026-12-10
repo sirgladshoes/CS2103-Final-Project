@@ -105,6 +105,7 @@ public class Weapon : MonoBehaviour
         cooldown = Time.time + weapon.fireRate;
         FireWeapon(aimDirection);
         ApplyRecoil(aimDirection);
+        GlobalAudio.PlaySFX(weapon.shootAudio);
         return true;
     }
 

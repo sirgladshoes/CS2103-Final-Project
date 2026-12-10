@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Audio;
 
 [CreateAssetMenu(fileName = "Weapon", menuName = "Scriptable Objects/Weapon")]
 public class WeaponMaker : ScriptableObject
@@ -14,5 +15,7 @@ public class WeaponMaker : ScriptableObject
     public float projectileSpeed = 20f;
     public int pellets = 1;
     public float spread = 0f;
+
+    public AudioResource shootAudio;
 
 }

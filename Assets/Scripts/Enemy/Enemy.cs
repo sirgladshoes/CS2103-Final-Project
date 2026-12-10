@@ -29,7 +29,7 @@ public abstract class Enemy : MonoBehaviour
     protected virtual void Start()
     {
         damageComp = GetComponent<DamageComponent>();
-        damageComp.onDeathEvent += () => Destroy(gameObject);
+        damageComp.OnDeathEvent.AddListener(() => Destroy(gameObject));
 
         rbody = GetComponent<Rigidbody2D>();
         spriteRenderer = GetComponent<SpriteRenderer>();
