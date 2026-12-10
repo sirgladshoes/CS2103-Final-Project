@@ -30,6 +30,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9e212476535973e43a8564dd9012155a
+    m_Address: Assets/Scenes/Audio.unity
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: ad0bdcd38aa4a98499fa55c1b31260ef
     m_Address: Assets/Scenes/Background.unity
     m_ReadOnly: 0
