@@ -42,7 +42,7 @@ public class StateMachine
 
     private Dictionary<String, StateNode> states = new Dictionary<string, StateNode>();
     private StateNode currentState = null;
-    private String currentStateName;
+    private String currentStateName = null;
     private Action<String> stateTransitionFunction = null;
 
     /// <summary>

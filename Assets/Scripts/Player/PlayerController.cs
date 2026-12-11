@@ -219,7 +219,8 @@ public class PlayerController : MonoBehaviour
     /// </summary>
     private IEnumerator StopFlash()
     {
-        yield return new WaitForSeconds(0.2f);
+        float flashDuration = 0.2f;
+        yield return new WaitForSeconds(flashDuration);
         spriteRenderer.material = defualtMaterial;
     }
 

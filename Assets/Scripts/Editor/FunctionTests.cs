@@ -1,6 +1,7 @@
 using UnityEngine;
 using NUnit;
 using NUnit.Framework;
+using System.Collections.Generic;
 
 
 public class FunctionTests
@@ -22,6 +23,9 @@ public class FunctionTests
 
         damageComp.resetHealth();
         Assert.AreEqual(10f, damageComp.getCurrentHealth());
+
+        damageComp.takeDamage(5f);
+        Assert.AreEqual(0.5f, damageComp.getHealthAsPercent());
     }
 
     /// <summary>
@@ -32,9 +36,17 @@ public class FunctionTests
     {
         StateMachine sm = new StateMachine();
         sm.addState("state1");
+
+        Assert.AreEqual(null, sm.getCurrentState());
+
         sm.addState("state2");
         int val = 0;
         sm.addTransition("state1", "state2", () => val > 0);
+
+        Assert.AreEqual(null, sm.getCurrentState());
+
+        Assert.Throws<KeyNotFoundException>(() => sm.setState("missing"));
+
         sm.setState("state1");
 
         //test setup and setState
