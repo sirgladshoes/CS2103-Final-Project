@@ -5,7 +5,7 @@ using System.Collections.Generic;
 using System;
 
 /*
-Most classes are missing tests because they operate directly on the game scene using public voids to call methods.
+Most classes are missing tests because they operate directly on the game scene using public voids to call logic without return values.
 These are the methods that can be tested without the game running and that dont have visual cues to determine if they function.
 */
 public class FunctionTests
