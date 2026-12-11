@@ -108,6 +108,9 @@ public class EndlessLevelGenerator : MonoBehaviour
         hud.UpdateHud(player.transform.position.y);
     }
 
+    /// <summary>
+    /// Resets everything thta was generated and restores back to the intial state for when the playr dies.
+    /// </summary>
     public void ResetRun()
     {
         ClearSpawnedObjects();
@@ -124,6 +127,9 @@ public class EndlessLevelGenerator : MonoBehaviour
         PlaceCheckpointPickup();
     }
 
+    /// <summary>
+    /// Destroys all spawned objects except the checkpoint platform
+    /// </summary>
     private void ClearSpawnedObjects()
     {
         foreach (GameObject obj in spawnedObjects)
@@ -137,6 +143,9 @@ public class EndlessLevelGenerator : MonoBehaviour
             spawnedObjects.Add(checkpointPlatform);
     }
 
+    /// <summary>
+    /// Finds the highest platform and then sets the values for the other platforms based on that
+    /// </summary>
     private void InitializePlatformSource()
     {
         platformSource = FindHighestGroundObject(out float highestTop);
@@ -155,6 +164,11 @@ public class EndlessLevelGenerator : MonoBehaviour
         nextEnemyY = Mathf.Max(player.transform.position.y + 1.5f, nextPlatformY + 1.5f);
     }
 
+    /// <summary>
+    /// Finds the highest platform and returns the highest object position
+    /// </summary>
+    /// <param name="highestTop">The highest object position</param>
+    /// <returns>GameObject of the highest platform and the highest object position</returns>
     private GameObject FindHighestGroundObject(out float highestTop)
     {
         GameObject[] sceneObjects = FindObjectsByType<GameObject>(FindObjectsInactive.Exclude);
@@ -177,6 +191,9 @@ public class EndlessLevelGenerator : MonoBehaviour
         return highestGround;
     }
 
+    /// <summary>
+    /// Changes colours for new areas
+    /// </summary>
     private void RefreshArea()
     {
         int areaIdx = GetAreaIndex(player.transform.position.y);
@@ -187,6 +204,9 @@ public class EndlessLevelGenerator : MonoBehaviour
         platformSource.GetComponent<SpriteRenderer>().color = platformColors[areaIdx % platformColors.Length];
     }
 
+    /// <summary>
+    /// Builds platforms in the level based on the player's position and the difficulty.
+    /// </summary>
     private void BuildPlatforms()
     {
         float targetY = GetGenerationTargetY();
@@ -210,21 +230,40 @@ public class EndlessLevelGenerator : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Finds how far above the player the platforms being built should be
+    /// </summary>
+    /// <returns>The height at which to generate</returns>
     private float GetGenerationTargetY()
     {
         return player.transform.position.y + cam.Value.orthographicSize * 2f * 2.6f;
     }
-
+    
+    /// <summary>
+    /// Gets the curent difficulty based on height
+    /// </summary>
+    /// <param name="yPosition">The height</param>
+    /// <returns>The difficulty tier</returns>
     private int GetDifficultyTier(float yPosition)
     {
         return Mathf.Max(0, Mathf.FloorToInt(yPosition / halfAreaHeight));
     }
 
+    /// <summary>
+    /// Gets the current area index based on height
+    /// </summary>
+    /// <param name="yPosition">The height</param>
+    /// <returns>The area index</returns>
     private int GetAreaIndex(float yPosition)
     {
         return Mathf.Max(0, Mathf.FloorToInt(yPosition / areaHeight));
     }
 
+    /// <summary>
+    /// Finds how large the distance between platforms should be based on difficulty/weapons
+    /// </summary>
+    /// <param name="tier">The difficulty tier</param>
+    /// <returns>The value of the distance gap that should be between platforms</returns>
     private float GetPlatformGap(int tier)
     {
         return Mathf.Min(
@@ -233,11 +272,20 @@ public class EndlessLevelGenerator : MonoBehaviour
         );
     }
 
+    /// <summary>
+    /// Gets the minimum width of a platform should be
+    /// </summary>
+    /// <returns>The minimum platform width</returns>
     private float GetMinPlatformWidth()
     {
         return Mathf.Max(playerColliderWidth * playerWidthMultiplier, minSmallPlatformWidth);
     }
-
+    
+    /// <summary>
+    /// Gets the width based on the difficulty tier
+    /// </summary>
+    /// <param name="tier">The difficulty tier</param>
+    /// <returns>The calculated platform width</returns>
     private float GetSmallPlatformWidth(int tier)
     {
         float minWidth = GetMinPlatformWidth();
@@ -245,6 +293,11 @@ public class EndlessLevelGenerator : MonoBehaviour
         return Mathf.Lerp(baseSmallPlatformWidth, minWidth, shrinkProgress);
     }
 
+    /// <summary>
+    /// Finds a platform x position based on recent platforms
+    /// </summary>
+    /// <param name="platformWidth">The width of the platform</param>
+    /// <returns>The determined best x to place the platform at</returns>
     private float GetSmallPlatformX(float platformWidth)
     {
         float maxX = Mathf.Max(0f, worldHalfWidth - platformWidth * 0.5f);
@@ -273,6 +326,13 @@ public class EndlessLevelGenerator : MonoBehaviour
         return bestX;
     }
 
+    /// <summary>
+    /// Chooses whether to create an obstacle or enemy above a platform
+    /// </summary>
+    /// <param name="platformX">The x position of the platform</param>
+    /// <param name="platformY">The y position of the platform</param>
+    /// <param name="gap">The gap between platforms</param>
+    /// <param name="areaIdx">The area index</param>
     private void TrySpawnHazard(float platformX, float platformY, float gap, int areaIdx)
     {
         float hazardY = platformY + gap * 0.5f;
@@ -287,6 +347,15 @@ public class EndlessLevelGenerator : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Creates a platform at a given position with a given width and color
+    /// </summary>
+    /// <param name="x">x position for the platform</param>
+    /// <param name="y">y position for the platform</param>
+    /// <param name="width">The width of the platform</param>
+    /// <param name="areaIdx">The area index</param>
+    /// <param name="trackObject">Whether to track the platform object</param>
+    /// <returns>The created platform object</returns>
     private GameObject CreatePlatform(float x, float y, float width, int areaIdx, bool trackObject = true)
     {
         GameObject platformObject;
@@ -311,6 +380,12 @@ public class EndlessLevelGenerator : MonoBehaviour
         return plat;
     }
 
+    /// <summary>
+    /// Creates an enemy at the given position
+    /// </summary>
+    /// <param name="x">The x position of the enemy</param>
+    /// <param name="y">The y position of the enemy</param>
+    /// <param name="areaIdx">The area index</param>
     private void CreateEnemy(float x, float y, int areaIdx)
     {
         GameObject prefab;
@@ -328,6 +403,11 @@ public class EndlessLevelGenerator : MonoBehaviour
         spawnedObjects.Add(mob);
     }
 
+    /// <summary>
+    /// Creates an obstacle at the given position
+    /// </summary>
+    /// <param name="x">The x position of the obstacle</param>
+    /// <param name="y">The y position of the obstacle</param>
     private void CreateObstacle(float x, float y)
     {
         GameObject obs = Instantiate(obstaclePrefab, new Vector3(x, y, 0f), Quaternion.identity);
@@ -335,6 +415,9 @@ public class EndlessLevelGenerator : MonoBehaviour
         spawnedObjects.Add(obs);
     }
 
+    /// <summary>
+    /// Places a weapon pickup if the player has reached the height for it
+    /// </summary>
     private void PlaceWeaponPickup()
     {
         if (weaponPickupSpawned || unlockedWeaponCount >= weaponUnlocks.Length)
@@ -346,6 +429,10 @@ public class EndlessLevelGenerator : MonoBehaviour
             PlaceWeaponPickup(platform);
     }
 
+    /// <summary>
+    /// Places a weapon pickup on the given platform if the player has reached the height for it
+    /// </summary>
+    /// <param name="platform"></param>
     private void PlaceWeaponPickup(GameObject platform)
     {
         if (weaponPickupSpawned || unlockedWeaponCount >= weaponUnlocks.Length || platform.transform.position.y < nextWeaponY)
@@ -355,6 +442,9 @@ public class EndlessLevelGenerator : MonoBehaviour
         weaponPickupSpawned = true;
     }
 
+    /// <summary>
+    /// Places a checkpoint pickup if the player has reached the height for it
+    /// </summary>
     private void PlaceCheckpointPickup()
     {
         if (checkpointPickupSpawned)
@@ -366,6 +456,10 @@ public class EndlessLevelGenerator : MonoBehaviour
             PlaceCheckpointPickup(platform);
     }
 
+    /// <summary>
+    /// Places a checkpoint pickup on the given platform if the player has reached the height for it
+    /// </summary>
+    /// <param name="platform"></param>
     private void PlaceCheckpointPickup(GameObject platform)
     {
         if (checkpointPickupSpawned || platform.transform.position.y < nextCheckpointY)
@@ -375,6 +469,11 @@ public class EndlessLevelGenerator : MonoBehaviour
         checkpointPickupSpawned = true;
     }
 
+    /// <summary>
+    /// Finds the lowest platform at or above a height
+    /// </summary>
+    /// <param name="targetY">The given height</param>
+    /// <returns>The lowest platform at or above that height</returns>
     private GameObject FindPlatformAtOrAbove(float targetY)
     {
         GameObject closestPlatform = null;
@@ -396,6 +495,10 @@ public class EndlessLevelGenerator : MonoBehaviour
         return closestPlatform;
     }
 
+    /// <summary>
+    /// Creates a full checkpoint
+    /// </summary>
+    /// <param name="platform">The platform to place the checkpoint on</param>
     private void CreateCheckpointPickup(GameObject platform)
     {
         GameObject pickup = new GameObject("Checkpoint Marker");
@@ -414,6 +517,11 @@ public class EndlessLevelGenerator : MonoBehaviour
         spawnedObjects.Add(pickup);
     }
 
+    /// <summary>
+    /// Unlocks a weapon when it is picked up, readies the next one, and rebuilds platforms
+    /// </summary>
+    /// <param name="weaponIndex">The index of the weapon to unlock</param>
+    /// <param name="weapon">The weapon to unlock</param>
     public void CollectWeapon(int weaponIndex, WeaponMaker weapon)
     {
         if (weaponIndex != unlockedWeaponCount)
@@ -429,7 +537,11 @@ public class EndlessLevelGenerator : MonoBehaviour
         PlaceWeaponPickup();
         PlaceCheckpointPickup();
     }
-
+    
+    /// <summary>
+    /// Updates the checkpoint platform, moves the player spawn there, and removes platforms before it
+    /// </summary>
+    /// <param name="platform">The platform of the checkpoint</param>
     public void ReachCheckpoint(GameObject platform)
     {
         if (checkpointPlatform != null && checkpointPlatform != platform)
@@ -451,6 +563,9 @@ public class EndlessLevelGenerator : MonoBehaviour
         PruneBelowCutoff(checkpointPlatform.transform.position.y);
     }
 
+    /// <summary>
+    /// Rebuilds the platforms above the player after the weapon unlock
+    /// </summary>
     private void RebuildFuturePlatforms()
     {
         float playerY = player.transform.position.y;
@@ -485,6 +600,10 @@ public class EndlessLevelGenerator : MonoBehaviour
         nextPlatformY = Mathf.Max(nextPlatformY, previousY + GetPlatformGap(GetDifficultyTier(previousY)));
     }
 
+    /// <summary>
+    /// Removes spawned objects below the checkpoint
+    /// </summary>
+    /// <param name="cutoffY">The y of where the pruning is cut off</param>
     private void PruneBelowCutoff(float cutoffY)
     {
         for (int i = spawnedObjects.Count - 1; i >= 0; i--)
