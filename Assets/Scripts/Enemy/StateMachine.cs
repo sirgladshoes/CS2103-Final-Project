@@ -53,7 +53,7 @@ public class StateMachine
     {
         currentStateName = name;
         currentState = states[name];
-        stateTransitionFunction.Invoke(name);
+        stateTransitionFunction?.Invoke(name);
     }
 
     /// <summary>
@@ -99,9 +99,6 @@ public class StateMachine
         String transition = currentState.getTransitionOrNull();
         if (transition != null)
         {
-            if (stateTransitionFunction != null){
-                stateTransitionFunction.Invoke(transition);
-            } 
            setState(transition);
         }
     }
