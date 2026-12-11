@@ -123,3 +123,8 @@ A JUnit testing suite for your non-GUI methods
 
 - Audio assets from pixabay
 - Score font m3x6 by Daniel Lissen
+
+### Submission notes
+- To make grading easier we only included the C# files in the zip file.
+- If you want to play the project use the web build linked at the top.
+- If you wish to see all the project files, we have made the github repo public at https://github.com/sirgladshoes/CS2103-Final-Project
